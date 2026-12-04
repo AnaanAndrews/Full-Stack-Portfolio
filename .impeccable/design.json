@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Home Course",
+  "extensions": {
+    "colorMeta": {
+      "sign": { "role": "primary", "displayName": "Course Green" },
+      "yellow": { "role": "secondary", "displayName": "Basket Yellow" },
+      "orange": { "role": "tertiary", "displayName": "Disc Orange" },
+      "ground": { "role": "neutral", "displayName": "Sign Aluminum" },
+      "ink": { "role": "neutral", "displayName": "Sign Ink" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the entrance only." },
+      "heading": { "displayName": "Section heading", "purpose": "One per section, uppercase." },
+      "sign-title": { "displayName": "Sign title", "purpose": "Project names on tee signs." },
+      "figures": { "displayName": "Figures", "purpose": "Dates in the scorecard." },
+      "pencil": { "displayName": "Pencil", "purpose": "Handwritten notes and captions." }
+    },
+    "shadows": [
+      { "name": "sign", "value": "0 26px 40px -26px rgb(16 40 26 / 0.6)", "purpose": "Tee signs standing off the ground." },
+      { "name": "map", "value": "drop-shadow(0 26px 30px rgb(8 24 15 / 0.45))", "purpose": "The course map on the green entrance." },
+      { "name": "photo-hover", "value": "0 16px 24px -16px rgb(16 40 26 / 0.5)", "purpose": "Screenshot lift on hover." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "All transitions and the flight lines." },
+      { "name": "disc-flight", "value": "950ms cubic ease-out (JS)", "purpose": "Disc thrown down a hole on the course map." },
+      { "name": "flight-draw", "value": "1100ms ease-out, once on view", "purpose": "Hole map flight lines." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "960px" },
+      { "name": "rows", "value": "760px" },
+      { "name": "small", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action that matters: download the resume.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Download resume</a>",
+      "css": ".ds-btn { display: inline-flex; padding: 0.8em 1.45em 0.72em; border: 2px solid #f5c43c; border-radius: 999px; background: #f5c43c; color: #16211a; font: 800 1rem/1 Overpass, system-ui, sans-serif; text-decoration: none; transition: background-color 160ms ease, transform 160ms cubic-bezier(0.22,1,0.36,1); } .ds-btn:hover { background: #ffd55c; border-color: #ffd55c; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid #f5c43c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions on light ground.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">LinkedIn</a>",
+      "css": ".ds-btn-outline { display: inline-flex; padding: 0.8em 1.45em 0.72em; border: 2px solid #16211a; border-radius: 999px; background: transparent; color: #16211a; font: 800 1rem/1 Overpass, system-ui, sans-serif; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; } .ds-btn-outline:hover { background: #16211a; color: #e6eae3; }"
+    },
+    {
+      "name": "Tee Sign Header",
+      "kind": "card",
+      "refersTo": "tee-sign",
+      "description": "Top of a hole's sign: number, title, meta.",
+      "html": "<div class=\"ds-sign\"><span class=\"ds-no\">1</span><div><h3 class=\"ds-title\">Rosa Flora</h3><p class=\"ds-meta\">Full stack developer · 2022–2026</p></div></div>",
+      "css": ".ds-sign { display: flex; align-items: center; gap: 16px; background: #1d4631; color: #f3f1e8; border-radius: 16px; padding: 26px 22px 22px; box-shadow: 0 26px 40px -26px rgb(16 40 26 / 0.6); } .ds-no { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #f5c43c; color: #16211a; font: 900 2.1rem/1 Overpass, sans-serif; } .ds-title { margin: 0; font: 900 1.85rem/1 Overpass, sans-serif; text-transform: uppercase; } .ds-meta { margin: 6px 0 0; color: #b3dcbf; font: 600 0.95rem Overpass, sans-serif; }"
+    },
+    {
+      "name": "Map Pin",
+      "kind": "nav",
+      "refersTo": "map-pin",
+      "description": "A tee sign on the course map; a link to that hole.",
+      "html": "<a class=\"ds-pin\" href=\"#\"><span class=\"ds-pin-no\">2</span>Internal tools</a>",
+      "css": ".ds-pin { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3em 0.75em 0.22em 0.3em; border-radius: 8px; background: #143322; color: #f3f1e8; font: 800 15px/1.2 Overpass, sans-serif; text-decoration: none; transition: background-color 160ms ease; } .ds-pin:hover, .ds-pin:focus-visible { background: #16211a; } .ds-pin-no { display: inline-grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; background: #f5c43c; color: #16211a; font-weight: 900; }"
+    },
+    {
+      "name": "Stack Tag",
+      "kind": "chip",
+      "description": "A technology on a sign or below a project.",
+      "html": "<span class=\"ds-tag\">ASP.NET Core</span>",
+      "css": ".ds-tag { display: inline-block; padding: 0.28em 0.8em 0.2em; border-radius: 999px; border: 1.5px solid rgb(22 33 26 / 0.35); color: #16211a; font: 700 0.85rem Overpass, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Home Course",
+    "overview": "The portfolio is a disc golf course: each project is a hole with a tee sign, a hole map whose flight line passes through what was built, and the result at the basket. A scorecard table gives hiring managers the whole resume in one scan.",
+    "keyCharacteristics": ["Course-green sign plates", "Yellow hole numbers", "Orange flight lines", "Overpass signage type", "Pencil notes in Caveat"],
+    "rules": [
+      { "name": "One Yellow Job", "body": "Yellow is only for hole numbers, pin letters and the primary action.", "section": "colors" },
+      { "name": "Field, Not Sprinkles", "body": "Green covers whole regions, never a thin accent.", "section": "colors" }
+    ],
+    "dos": ["Keep every claim from the resume", "Let the flight line tell each project's story", "Honour reduced motion"],
+    "donts": ["No eyebrow labels, gradient text or glass", "No code-editor or terminal costume"]
+  }
+}

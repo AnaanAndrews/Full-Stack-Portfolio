@@ -3,384 +3,513 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anaan Andrews · I design & build web apps</title>
-    <meta name="description" content="Anaan Andrews designs and builds web apps. Full stack developer in Welland, Ontario." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" />
+    <title>Anaan Andrews · Full stack developer</title>
+    <meta name="description" content="Anaan Andrews is a full stack developer in Welland, Ontario with 4+ years building production web apps in Vue, Nuxt, TypeScript, ASP.NET Core and SQL." />
+    <meta name="theme-color" content="#1d4631" />
+    <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <main id="top">
-      <section class="hero">
-        <div class="hero-content">
-          <h1>Hi, I'm Anaan<span class="dot">.</span></h1>
-          <p class="tagline">I design <span class="amp">&amp;</span> build web apps</p>
-          <div class="hero-cta">
-            <a class="btn btn-pill" href="#work">See my work</a>
-            <a class="btn btn-pill btn-secondary" href="#contact">Say hi</a>
-          </div>
-        </div>
+    <a class="skip" href="#course">Skip to the work</a>
 
-        <!-- Code editor: types out anaan.js -->
-        <div class="editor-wrap" data-tilt>
-          <div class="editor-shadow" aria-hidden="true"></div>
-          <figure class="editor tilt-target" aria-label="A code editor showing anaan.js">
-            <div class="editor-bar">
-              <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
-              <span class="editor-tab">anaan.js</span>
-            </div>
-            <pre class="editor-body"><code id="code"></code></pre>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Angled coral line between the hero and Work -->
-      <div class="band" aria-hidden="true"></div>
-
-      <section id="work" class="work">
-        <header class="section-head">
-          <p class="eyebrow"><span class="eyebrow-rule"></span>Selected work</p>
-          <h2>Things I've built</h2>
-          <!-- doodle: a </> sticker -->
-          <svg class="doodle doodle-code" viewBox="0 0 120 70" aria-hidden="true">
-            <rect class="doodle-fill" x="4" y="4" width="112" height="62" rx="18" />
-            <path class="doodle-line" d="M40 18 L20 35 L40 52 M80 18 L100 35 L80 52" />
-            <path class="doodle-line" d="M66 14 L54 56" />
+    <!-- Course entrance: who I am, plus the map of the work -->
+    <header class="entrance">
+      <nav class="topbar" aria-label="Main">
+        <a class="wordmark" href="#top">
+          <svg class="wordmark-disc" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" />
+            <circle cx="20" cy="20" r="10" />
           </svg>
-        </header>
+          Anaan Andrews
+        </a>
+        <ul class="topbar-links">
+          <li><a href="#scorecard">Scorecard</a></li>
+          <li><a href="#course">Holes</a></li>
+          <li><a href="#bag">Skills</a></li>
+          <li><a href="#clubhouse">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-small" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Resume</a>
+      </nav>
 
-        <!-- 01 · Hamilton Wrestling Club -->
-        <article class="project">
-          <a class="shot" href="https://www.hamiltonwrestlingclub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="shot-stripes" aria-hidden="true"></span>
-            <span class="browser">
-              <span class="browser-bar">
-                <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
-                <span class="browser-url">hamiltonwrestlingclub.com</span>
-              </span>
-              <img src="/work/hwc.jpg" width="1055" height="505" loading="lazy"
-                alt="Hamilton Wrestling Club home page: 'Envision yourself as the champion' beside a photo of a wrestler and coach" />
-            </span>
-          </a>
-
-          <div class="project-info">
-            <span class="project-num">01</span>
-            <h3>Hamilton Wrestling Club</h3>
-            <p class="project-meta">Freelance · 2026 · Design &amp; build</p>
-            <p class="project-desc">
-              A new website for a not-for-profit wrestling club founded in 1967, and its
-              youth program the Jr. Marauders. I designed and built it with the club's board.
-            </p>
-            <ul class="points">
-              <li>Adult and youth registration, with guardian, emergency-contact and consent details</li>
-              <li>A practice calendar for three programs, with an admin login so volunteers keep it up to date</li>
-              <li>A 60-year history timeline, team pages and a donation page</li>
-            </ul>
-            <ul class="tags">
-              <li>Nuxt</li><li>Vue</li><li>TypeScript</li><li>Supabase</li><li>AWS Amplify</li>
-            </ul>
-            <a class="project-link" href="https://www.hamiltonwrestlingclub.com/" target="_blank" rel="noopener noreferrer">Visit the site <span aria-hidden="true">↗</span></a>
+      <div class="entrance-grid" id="top">
+        <div class="entrance-sign">
+          <h1>Anaan<br />Andrews</h1>
+          <p class="role">Full stack developer <span class="sep">·</span> Welland, Ontario</p>
+          <p class="lede">
+            4+ years building production web apps with Vue, Nuxt, TypeScript, ASP.NET Core and SQL.
+            At Rosa Flora I built the public site, the wholesale store and the tools staff use every day.
+          </p>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to full-time full stack and IT development roles</p>
+          <div class="actions">
+            <a class="btn" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Download resume</a>
+            <a class="btn btn-ghost" href="mailto:AnaanAndrews@gmail.com">Email me</a>
           </div>
-        </article>
-
-        <!-- 02 · Rosa Flora -->
-        <article id="rosa-flora" class="project project-reverse">
-          <a class="shot" href="https://rosaflora.com" target="_blank" rel="noopener noreferrer">
-            <span class="shot-stripes" aria-hidden="true"></span>
-            <span class="browser">
-              <span class="browser-bar">
-                <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
-                <span class="browser-url">rosaflora.com</span>
-              </span>
-              <img src="/work/rosaflora.jpg" width="1058" height="440" loading="lazy"
-                alt="Rosa Flora home page: 'Pride in Every Petal' over a greenhouse of flowers" />
-            </span>
-          </a>
-
-          <div class="project-info">
-            <span class="project-num">02</span>
-            <h3>Rosa Flora</h3>
-            <p class="project-meta">Full Stack Developer · 2022 – 2026</p>
-            <p class="project-desc">
-              In-house developer for one of Canada's largest cut-flower growers. I built its
-              public website, the online store its wholesale customers order from, and the
-              tools staff use every day.
-            </p>
-            <ul class="points">
-              <li>Rebuilt rosaflora.com, mobile-first, with a filterable flower gallery and blog</li>
-              <li>A wholesale store with ship dates, specials, order and invoice history and multi-user accounts</li>
-              <li>Retailer accounts, so wholesale customers can onboard and order for their own retailers</li>
-            </ul>
-            <ul class="tags">
-              <li>Vue</li><li>ASP.NET Core</li><li>C#</li><li>SQL</li><li>SEO</li>
-            </ul>
-            <a class="project-link" href="https://rosaflora.com" target="_blank" rel="noopener noreferrer">Visit the site <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <!-- The intranet work: not public, so described rather than shown -->
-          <div id="internal-tools" class="intranet">
-            <div class="intranet-head">
-              <p class="intranet-label">Behind the login</p>
-              <h4>The internal tools</h4>
-              <p>These aren't public, so here's what they do.</p>
-            </div>
-            <ul class="intranet-grid">
-              <li>
-                <h5>Accounting</h5>
-                <p>Payment management and automated customer emails.</p>
-              </li>
-              <li>
-                <h5>Logistics</h5>
-                <p>Samsara fleet integration with routing reports that cut shipping costs.</p>
-              </li>
-              <li>
-                <h5>Production planning</h5>
-                <p>Custom-built production planning and optimization tools.</p>
-              </li>
-              <li>
-                <h5>Reporting</h5>
-                <p>Automated SQL reports that replaced manual reporting across the business.</p>
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 03 + 04 · smaller project cards -->
-        <div id="more-projects" class="more-projects">
-          <article class="card">
-            <a class="shot shot-small" href="https://github.com/samarthharjai/PinewoodGrow/tree/PreSamarth2" target="_blank" rel="noopener noreferrer">
-              <span class="browser">
-                <span class="browser-bar">
-                  <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
-                  <span class="browser-url">grow / map-report</span>
-                </span>
-                <img src="/work/grow.jpg" width="1110" height="815" loading="lazy"
-                  alt="Grow map report: member pins around the centre and a popup for a nearby grocery store" />
-              </span>
-            </a>
-            <span class="project-num">03</span>
-            <h3>Grow Community Centre</h3>
-            <p class="project-meta">Niagara College · Team of five</p>
-            <p class="card-desc">
-              A member management and point-of-sale system for the GROW Community Food Literacy
-              Centre, replacing their pen-and-paper records. My part was Google Maps address
-              autocomplete and the map report, which shows where members live and the grocery
-              stores they rely on.
-            </p>
-            <ul class="tags">
-              <li>ASP.NET Core</li><li>C#</li><li>SQLite</li><li>Bootstrap</li><li>Google Maps</li>
-            </ul>
-            <a class="project-link" href="https://github.com/samarthharjai/PinewoodGrow/tree/PreSamarth2" target="_blank" rel="noopener noreferrer">View the code <span aria-hidden="true">↗</span></a>
-          </article>
-
-          <article class="card">
-            <a class="shot shot-small" href="https://github.com/AnaanAndrews/Portfolio" target="_blank" rel="noopener noreferrer">
-              <span class="browser">
-                <span class="browser-bar">
-                  <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
-                  <span class="browser-url">github.com/AnaanAndrews/Portfolio</span>
-                </span>
-                <img src="/work/portfolio-v1.jpg" width="1055" height="536" loading="lazy"
-                  alt="My first portfolio: 'Hi, Im Anaan. I design & build websites' beside a 3D soda can" />
-              </span>
-            </a>
-            <span class="project-num">04</span>
-            <h3>My first portfolio</h3>
-            <p class="project-meta">Personal · React &amp; three.js</p>
-            <p class="card-desc">
-              A scrolling 3D portfolio with models I designed and textured in Blender, rendered
-              in the browser with three.js. I wanted everything to be big. The hard parts were
-              keeping the HTML sections and the 3D canvas scrolling together, and lighting the models.
-            </p>
-            <ul class="tags">
-              <li>React</li><li>three.js</li><li>Blender</li><li>Sass</li>
-            </ul>
-            <span class="card-links">
-              <a class="project-link" href="https://github.com/AnaanAndrews/Portfolio" target="_blank" rel="noopener noreferrer">View the code <span aria-hidden="true">↗</span></a>
-            </span>
-          </article>
         </div>
-      </section>
 
-      <!-- Divider with a cat resting its paws on it -->
-      <div class="divider-wrap" aria-hidden="true">
-        <div class="divider"></div>
-        <svg class="divider-cat" viewBox="0 0 140 90">
-          <!-- head and ears in one outline; the line covers the bottom -->
-          <path class="cat-body" d="M18 78 C18 54 23 42 30 35 L33 10 L56 25 C63 23 77 23 84 25 L107 10 L110 35 C117 42 122 54 122 78" />
-          <circle class="cat-eye" cx="54" cy="50" r="3.6" />
-          <circle class="cat-eye" cx="86" cy="50" r="3.6" />
-          <path class="cat-mouth" d="M63 58 Q66.5 62.5 70 58 Q73.5 62.5 77 58" />
-          <ellipse class="cat-blush" cx="44" cy="59" rx="5.5" ry="3" />
-          <ellipse class="cat-blush" cx="96" cy="59" rx="5.5" ry="3" />
-          <!-- paws resting on the line -->
-          <ellipse class="cat-paw cat-paw-l" cx="46" cy="80" rx="13" ry="8" />
-          <ellipse class="cat-paw cat-paw-r" cx="94" cy="80" rx="13" ry="8" />
-        </svg>
-      </div>
-
-      <!-- Skills: a connected web (desktop), grouped lists (mobile + screen readers) -->
-      <section id="skills" class="skills">
-        <header class="section-head">
-          <p class="eyebrow"><span class="eyebrow-rule"></span>Skills</p>
-          <h2>How it all connects</h2>
-          <p class="skills-hint">Hover a skill to see what it connects to.</p>
-          <!-- doodle: a disc in flight -->
-          <svg class="doodle doodle-disc" viewBox="0 0 130 70" aria-hidden="true">
-            <path class="doodle-line doodle-thin" d="M6 30 L26 30 M2 40 L22 40 M10 50 L26 50" />
-            <g transform="rotate(-12 80 38)">
-              <ellipse class="doodle-fill doodle-coral" cx="80" cy="38" rx="40" ry="15" />
-              <ellipse class="doodle-line doodle-thin" cx="80" cy="36" rx="26" ry="8" />
+        <figure class="course-map" aria-labelledby="map-caption">
+          <div class="map-board">
+          <svg class="map-art" viewBox="0 0 800 560" aria-hidden="true">
+            <rect class="map-ground" x="0" y="0" width="800" height="560" rx="18" />
+            <!-- walking trail between holes -->
+            <path class="map-trail" d="M250 300 C 270 290, 285 285, 300 280 M530 380 C 550 390, 565 395, 580 400 M720 200 C 700 160, 680 130, 660 110 M450 80 C 430 100, 410 115, 390 130 M180 170 C 150 160, 120 140, 92 118" />
+            <!-- water, out of bounds -->
+            <ellipse class="map-water" cx="410" cy="470" rx="92" ry="44" />
+            <ellipse class="map-ob" cx="410" cy="470" rx="102" ry="54" />
+            <path class="map-note-arrow" d="M276 528 C 296 520, 312 506, 326 492" />
+            <text class="map-note" x="92" y="540">my disc is in there</text>
+            <!-- trees -->
+            <g class="map-trees">
+              <circle cx="180" cy="420" r="17" /><circle cx="206" cy="440" r="13" />
+              <circle cx="60" cy="330" r="16" /><circle cx="40" cy="360" r="12" />
+              <circle cx="400" cy="340" r="15" /><circle cx="372" cy="356" r="11" />
+              <circle cx="610" cy="300" r="16" /><circle cx="632" cy="324" r="12" />
+              <circle cx="560" cy="210" r="15" /><circle cx="540" cy="186" r="11" />
+              <circle cx="250" cy="60" r="16" /><circle cx="278" cy="44" r="12" /><circle cx="300" cy="72" r="14" />
+              <circle cx="730" cy="480" r="16" /><circle cx="756" cy="456" r="12" />
+              <circle cx="120" cy="250" r="14" /><circle cx="146" cy="268" r="10" />
+              <circle cx="560" cy="500" r="13" />
+            </g>
+            <!-- clubhouse -->
+            <g class="map-clubhouse" transform="translate(70 100)">
+              <rect x="-20" y="-8" width="40" height="26" rx="2" />
+              <path d="M-26 -6 L0 -26 L26 -6 Z" />
+            </g>
+            <!-- holes: fairway, flight line, tee pad, basket, disc -->
+            <g class="map-hole" data-hole="1">
+              <path class="fairway" d="M70 490 C 90 400, 150 320, 250 300" />
+              <path class="flight" pathLength="1" d="M70 490 C 90 400, 150 320, 250 300" />
+              <rect class="tee" x="58" y="482" width="24" height="16" rx="2" />
+              <g class="basket" transform="translate(250 300)"><circle r="11" /><circle r="4.5" /></g>
+              <circle class="flier" r="7" cx="0" cy="0" transform="translate(70 490)" />
+            </g>
+            <g class="map-hole" data-hole="2">
+              <path class="fairway" d="M300 280 C 380 250, 470 290, 530 380" />
+              <path class="flight" pathLength="1" d="M300 280 C 380 250, 470 290, 530 380" />
+              <rect class="tee" x="288" y="272" width="24" height="16" rx="2" />
+              <g class="basket" transform="translate(530 380)"><circle r="11" /><circle r="4.5" /></g>
+              <circle class="flier" r="7" cx="0" cy="0" transform="translate(300 280)" />
+            </g>
+            <g class="map-hole" data-hole="3">
+              <path class="fairway" d="M580 400 C 690 390, 740 300, 720 200" />
+              <path class="flight" pathLength="1" d="M580 400 C 690 390, 740 300, 720 200" />
+              <rect class="tee" x="568" y="392" width="24" height="16" rx="2" />
+              <g class="basket" transform="translate(720 200)"><circle r="11" /><circle r="4.5" /></g>
+              <circle class="flier" r="7" cx="0" cy="0" transform="translate(580 400)" />
+            </g>
+            <g class="map-hole" data-hole="4">
+              <path class="fairway" d="M660 110 C 600 50, 520 50, 450 80" />
+              <path class="flight" pathLength="1" d="M660 110 C 600 50, 520 50, 450 80" />
+              <rect class="tee" x="648" y="102" width="24" height="16" rx="2" />
+              <g class="basket" transform="translate(450 80)"><circle r="11" /><circle r="4.5" /></g>
+              <circle class="flier" r="7" cx="0" cy="0" transform="translate(660 110)" />
+            </g>
+            <g class="map-hole" data-hole="5">
+              <path class="fairway" d="M390 130 C 320 180, 250 200, 180 170" />
+              <path class="flight" pathLength="1" d="M390 130 C 320 180, 250 200, 180 170" />
+              <rect class="tee" x="378" y="122" width="24" height="16" rx="2" />
+              <g class="basket" transform="translate(180 170)"><circle r="11" /><circle r="4.5" /></g>
+              <circle class="flier" r="7" cx="0" cy="0" transform="translate(390 130)" />
             </g>
           </svg>
-        </header>
 
-        <div id="skills-web" class="skills-web"></div>
+          <!-- Tee signs on the map: real links, so the map is also the navigation -->
+          <ol class="map-pins">
+            <li><a class="pin" href="#hole-1" data-hole="1" style="--x: 11.5%; --y: 84%"><span class="pin-no">1</span>Rosa Flora</a></li>
+            <li><a class="pin" href="#hole-2" data-hole="2" style="--x: 34.5%; --y: 39.5%"><span class="pin-no">2</span>Internal tools</a></li>
+            <li><a class="pin" href="#hole-3" data-hole="3" style="--x: 67%; --y: 74.5%"><span class="pin-no">3</span>Wrestling club</a></li>
+            <li><a class="pin pin-left" href="#hole-4" data-hole="4" style="--x: 97%; --y: 23%"><span class="pin-no">4</span>Grow Centre</a></li>
+            <li><a class="pin" href="#hole-5" data-hole="5" style="--x: 49%; --y: 26.5%"><span class="pin-no">5</span>First portfolio</a></li>
+            <li><a class="pin pin-house" href="#clubhouse" style="--x: 3%; --y: 4%">Clubhouse</a></li>
+          </ol>
+          </div>
+          <figcaption id="map-caption">The course: five projects, one per hole. <span class="hover-only">Hover a hole to throw it, click to play it.</span></figcaption>
+        </figure>
+      </div>
+    </header>
 
-        <!-- doodle: bowling ball and pin -->
-        <svg class="doodle doodle-bowling" viewBox="0 0 120 110" aria-hidden="true">
-          <path class="doodle-fill" d="M90 8 C82 8 80 20 83 30 C85 38 82 44 80 52 C76 66 78 88 84 102 L96 102 C102 88 104 66 100 52 C98 44 95 38 97 30 C100 20 98 8 90 8 Z" />
-          <path class="doodle-line doodle-thin" d="M84 34 L96 34 M83.5 39 L96.5 39" />
-          <circle class="doodle-solid" cx="46" cy="76" r="28" />
-          <circle class="doodle-hole" cx="39" cy="64" r="3.6" />
-          <circle class="doodle-hole" cx="50" cy="62" r="3.6" />
-          <circle class="doodle-hole" cx="45" cy="73" r="4.2" />
-        </svg>
-
-        <!-- Phones: the web as a vertical tree. Desktop: screen readers only. -->
-        <div class="skills-list">
-          <div class="skills-root" aria-hidden="true">Anaan</div>
-          <div class="skills-group"><h3>Front end</h3><ul><li>Vue</li><li>Nuxt</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>Sass</li><li>three.js</li></ul></div>
-          <div class="skills-group"><h3>Back end</h3><ul><li>ASP.NET Core</li><li>C#</li><li>Node.js</li><li>REST APIs</li><li>Supabase</li></ul></div>
-          <div class="skills-group"><h3>Data</h3><ul><li>SQL</li><li>SQLite</li><li>Data Analytics</li><li>Power BI</li><li>Reporting</li></ul></div>
-          <div class="skills-group"><h3>Design &amp; SEO</h3><ul><li>Web Design</li><li>SEO</li><li>Accessibility</li><li>Responsive</li><li>Blender</li></ul></div>
-          <div class="skills-group"><h3>DevOps</h3><ul><li>Git &amp; GitHub</li><li>AWS</li><li>Netlify</li><li>Linux</li></ul></div>
-          <div class="skills-group"><h3>AI</h3><ul><li>LLM APIs</li><li>Prompt design</li><li>AI-assisted dev</li></ul></div>
+    <main>
+      <!-- Scorecard: the whole résumé in one scan -->
+      <section id="scorecard" class="scorecard-section">
+        <div class="wrap">
+          <h2>Scorecard</h2>
+          <p class="section-lede">Everything on the course in one table. Each hole has more below.</p>
+          <div class="scorecard">
+            <table>
+              <thead>
+                <tr><th scope="col">Hole</th><th scope="col">Project</th><th scope="col">Role</th><th scope="col">When</th><th scope="col">Stack</th><th scope="col">Result</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Hole"><a class="hole-chip" href="#hole-1">1</a></td>
+                  <th scope="row" data-label="Project">Rosa Flora: site &amp; store</th>
+                  <td data-label="Role">Full stack developer</td>
+                  <td data-label="When" class="num">2022–2026</td>
+                  <td data-label="Stack">Vue, ASP.NET Core, C#, SQL</td>
+                  <td data-label="Result">Site 40% faster; search impressions 10x</td>
+                </tr>
+                <tr>
+                  <td data-label="Hole"><a class="hole-chip" href="#hole-2">2</a></td>
+                  <th scope="row" data-label="Project">Rosa Flora: internal tools</th>
+                  <td data-label="Role">Full stack developer</td>
+                  <td data-label="When" class="num">2023–2026</td>
+                  <td data-label="Stack">ASP.NET Core, SQL, SSRS, Samsara</td>
+                  <td data-label="Result">100+ SQL reports; manual reporting automated</td>
+                </tr>
+                <tr>
+                  <td data-label="Hole"><a class="hole-chip" href="#hole-3">3</a></td>
+                  <th scope="row" data-label="Project">Hamilton Wrestling Club</th>
+                  <td data-label="Role">Freelance design &amp; build</td>
+                  <td data-label="When" class="num">2026</td>
+                  <td data-label="Stack">Nuxt, Vue, TypeScript, Supabase, AWS</td>
+                  <td data-label="Result">Live site; ~20 revisions with the club's board</td>
+                </tr>
+                <tr>
+                  <td data-label="Hole"><a class="hole-chip" href="#hole-4">4</a></td>
+                  <th scope="row" data-label="Project">Grow Community Centre</th>
+                  <td data-label="Role">Team of five, Niagara College</td>
+                  <td data-label="When" class="num">College</td>
+                  <td data-label="Stack">ASP.NET Core, C#, SQLite, Google Maps</td>
+                  <td data-label="Result">Address autocomplete and member map report</td>
+                </tr>
+                <tr>
+                  <td data-label="Hole"><a class="hole-chip" href="#hole-5">5</a></td>
+                  <th scope="row" data-label="Project">My first portfolio</th>
+                  <td data-label="Role">Personal</td>
+                  <td data-label="When" class="num">College</td>
+                  <td data-label="Stack">React, three.js, Blender, Sass</td>
+                  <td data-label="Result">3D models I made in Blender, in the browser</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="pencil">Diploma: Computer Programming &amp; Analysis, Niagara College, 2023</p>
+          </div>
         </div>
       </section>
 
-      <!-- About: dark section, angled top edge -->
-      <section id="about" class="about section-dark">
-        <div class="about-inner">
-          <header class="about-head">
-            <p class="eyebrow"><span class="eyebrow-rule"></span>Who I am</p>
-            <h2>Developer,<br />disc golfer<span class="dot">.</span></h2>
-            <!-- doodle: moon -->
-            <svg class="doodle doodle-dark doodle-moon" viewBox="0 0 100 100" aria-hidden="true">
-              <path class="doodle-solid" d="M58 12 A36 36 0 1 0 92 62 A28 28 0 1 1 58 12 Z" />
-              <path class="doodle-line doodle-thin" d="M84 14 L84 28 M77 21 L91 21" />
-            </svg>
-          </header>
+      <!-- The holes -->
+      <section id="course" class="course" aria-labelledby="course-title">
+        <div class="wrap">
+          <h2 id="course-title">The holes</h2>
 
-          <div class="about-text">
-            <p>
-              I'm a full stack developer from Welland, Ontario. I studied Computer
-              Programming and Analysis at Niagara College, then spent four years as Rosa Flora's
-              in-house developer, building everything from the public website to the tools staff
-              use every day.
-            </p>
-            <p>
-              For fun, I'm on a disc golf course. Am I good? No. But the outdoors are beautiful,
-              and there are plenty of fun faces to meet out on a course. That is, when I'm not
-              knee-deep in water looking for a disc, wondering where it all went wrong.
-            </p>
-            <!-- doodle: pine trees -->
-            <svg class="doodle doodle-dark doodle-pines" viewBox="0 0 160 110" aria-hidden="true">
-              <g transform="translate(6 6)">
-                <path class="doodle-line doodle-thin" d="M30 82 L30 98" />
-                <path class="doodle-fill" d="M30 4 L46 32 L38 32 L52 56 L42 56 L56 82 L4 82 L18 56 L8 56 L22 32 L14 32 Z" />
-              </g>
-              <g transform="translate(62 34) scale(0.7)">
-                <path class="doodle-line" d="M30 82 L30 98" />
-                <path class="doodle-fill" d="M30 4 L46 32 L38 32 L52 56 L42 56 L56 82 L4 82 L18 56 L8 56 L22 32 L14 32 Z" />
-              </g>
-              <g transform="translate(100 18) scale(0.85)">
-                <path class="doodle-line" d="M30 82 L30 98" />
-                <path class="doodle-fill" d="M30 4 L46 32 L38 32 L52 56 L42 56 L56 82 L4 82 L18 56 L8 56 L22 32 L14 32 Z" />
-              </g>
-              <path class="doodle-line doodle-thin" d="M2 104 L158 104" />
-            </svg>
+          <!-- Hole 1 -->
+          <article id="hole-1" class="hole">
+            <div class="tee-sign">
+              <div class="sign-head">
+                <span class="hole-no" aria-label="Hole 1">1</span>
+                <div>
+                  <h3>Rosa Flora</h3>
+                  <p class="sign-meta">Full stack developer <span class="sep">·</span> 2022–2026</p>
+                </div>
+              </div>
+              <svg class="hole-map" viewBox="0 0 560 240" role="img" aria-label="Hole map: website rebuild, then the wholesale store, then retailer accounts, landing at a 40% faster site and 10x search impressions">
+                <rect class="map-ground" width="560" height="240" rx="12" />
+                <g class="map-trees"><circle cx="90" cy="80" r="15" /><circle cx="116" cy="64" r="11" /><circle cx="300" cy="160" r="15" /><circle cx="326" cy="178" r="11" /><circle cx="470" cy="40" r="14" /><circle cx="498" cy="56" r="10" /><circle cx="210" cy="205" r="13" /></g>
+                <path class="fairway" d="M60 190 C 170 50, 350 40, 490 120" />
+                <path class="flight" pathLength="1" d="M60 190 C 170 50, 350 40, 490 120" />
+                <rect class="tee" x="46" y="182" width="26" height="16" rx="2" />
+                <g class="basket" transform="translate(490 120)"><circle r="11" /><circle r="4.5" /></g>
+                <g class="stops">
+                  <circle cx="133" cy="121" r="6" /><circle cx="264" cy="72" r="6" /><circle cx="402" cy="83" r="6" />
+                </g>
+                <g class="map-label">
+                  <text x="148" y="146">Website rebuild</text>
+                  <text x="264" y="42" text-anchor="middle">Wholesale store</text>
+                  <text x="396" y="116" text-anchor="middle">Retailer accounts</text>
+                  <text class="map-label-strong" x="535" y="166" text-anchor="end">40% faster</text>
+                  <text class="map-label-strong" x="535" y="190" text-anchor="end">10x impressions</text>
+                </g>
+              </svg>
+              <ul class="tags"><li>Vue</li><li>ASP.NET Core</li><li>C#</li><li>SQL</li><li>SEO</li></ul>
+            </div>
+
+            <div class="hole-body">
+              <a class="photo" href="https://rosaflora.com" target="_blank" rel="noopener noreferrer">
+                <img src="/work/rosaflora.jpg" width="1058" height="440" loading="lazy" alt="Rosa Flora home page: 'Pride in Every Petal' over a greenhouse of flowers" />
+              </a>
+              <p>
+                In-house developer for one of Canada's largest cut-flower growers. I worked
+                directly with the sales, operations and production teams, from the database to deployment.
+              </p>
+              <ul class="points">
+                <li><strong>Website redesign.</strong> Rebuilt rosaflora.com in Vue, ASP.NET Core and SQL: 40% faster, mobile-first, with a filterable flower gallery and blog.</li>
+                <li><strong>Wholesale store.</strong> Ship dates, specials, cart hold, order and invoice history, and multi-user accounts.</li>
+                <li><strong>Retailer accounts.</strong> Wholesale customers onboard their own retailers, with bulk import, per-retailer markup, ordering approval and shopping on a retailer's behalf.</li>
+                <li><strong>SEO.</strong> Search impressions up 10x, new-user click rate up 30% and session length up 15%.</li>
+              </ul>
+              <a class="text-link" href="https://rosaflora.com" target="_blank" rel="noopener noreferrer">Visit rosaflora.com<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a>
+            </div>
+          </article>
+
+          <!-- Hole 2: alternate pin positions, one per internal tool -->
+          <article id="hole-2" class="hole hole-flip">
+            <div class="tee-sign">
+              <div class="sign-head">
+                <span class="hole-no" aria-label="Hole 2">2</span>
+                <div>
+                  <h3>Behind the login</h3>
+                  <p class="sign-meta">Rosa Flora internal tools <span class="sep">·</span> 2023–2026</p>
+                </div>
+              </div>
+              <svg class="hole-map" viewBox="0 0 560 240" aria-hidden="true">
+                <rect class="map-ground" width="560" height="240" rx="12" />
+                <g class="map-trees"><circle cx="200" cy="40" r="14" /><circle cx="226" cy="28" r="10" /><circle cx="380" cy="140" r="15" /><circle cx="160" cy="210" r="13" /><circle cx="520" cy="215" r="12" /></g>
+                <path class="fairway" d="M60 120 C 200 110, 320 120, 420 125" />
+                <path class="flight" pathLength="1" d="M60 120 Q 190 40, 330 50" />
+                <path class="flight" pathLength="1" d="M60 120 Q 280 70, 470 95" />
+                <path class="flight" pathLength="1" d="M60 120 Q 280 190, 460 185" />
+                <path class="flight" pathLength="1" d="M60 120 Q 160 200, 290 200" />
+                <rect class="tee" x="46" y="112" width="26" height="16" rx="2" />
+                <g class="basket" transform="translate(330 50)"><circle r="11" /><circle r="4.5" /></g>
+                <g class="basket" transform="translate(470 95)"><circle r="11" /><circle r="4.5" /></g>
+                <g class="basket" transform="translate(460 185)"><circle r="11" /><circle r="4.5" /></g>
+                <g class="basket" transform="translate(290 200)"><circle r="11" /><circle r="4.5" /></g>
+                <g class="pin-letter"><circle cx="352" cy="32" r="13" /><text x="352" y="38" text-anchor="middle">A</text></g>
+                <g class="pin-letter"><circle cx="494" cy="78" r="13" /><text x="494" y="84" text-anchor="middle">B</text></g>
+                <g class="pin-letter"><circle cx="484" cy="206" r="13" /><text x="484" y="212" text-anchor="middle">C</text></g>
+                <g class="pin-letter"><circle cx="268" cy="222" r="13" /><text x="268" y="228" text-anchor="middle">D</text></g>
+              </svg>
+              <p class="sign-note">Not public, so here are the four pin positions instead.</p>
+            </div>
+
+            <div class="hole-body">
+              <dl class="pins-legend">
+                <div><dt><span class="pin-key">A</span>Accounting</dt><dd>Payment management and automated customer emails.</dd></div>
+                <div><dt><span class="pin-key">B</span>Logistics</dt><dd>Samsara fleet integration with routing reports and tools that improved route efficiency and cut shipping costs.</dd></div>
+                <div><dt><span class="pin-key">C</span>Production planning</dt><dd>Custom planning and optimization tools for the growing operation.</dd></div>
+                <div><dt><span class="pin-key">D</span>Reporting</dt><dd>100+ SQL reports that automated the business's manual reporting.</dd></div>
+              </dl>
+              <ul class="tags tags-light"><li>ASP.NET Core</li><li>C#</li><li>SQL</li><li>Stored procedures</li><li>SSRS</li><li>Power BI</li></ul>
+            </div>
+          </article>
+
+          <!-- Hole 3 -->
+          <article id="hole-3" class="hole">
+            <div class="tee-sign">
+              <div class="sign-head">
+                <span class="hole-no" aria-label="Hole 3">3</span>
+                <div>
+                  <h3>Hamilton Wrestling Club</h3>
+                  <p class="sign-meta">Freelance design &amp; build <span class="sep">·</span> 2026</p>
+                </div>
+              </div>
+              <svg class="hole-map" viewBox="0 0 560 240" role="img" aria-label="Hole map: registration, then the practice calendar, then the admin login, landing at about 20 revisions shipped">
+                <rect class="map-ground" width="560" height="240" rx="12" />
+                <g class="map-trees"><circle cx="300" cy="60" r="15" /><circle cx="326" cy="44" r="11" /><circle cx="120" cy="210" r="14" /><circle cx="520" cy="200" r="15" /><circle cx="546" cy="182" r="10" /><circle cx="210" cy="40" r="12" /></g>
+                <path class="fairway" d="M60 60 C 190 220, 340 210, 490 90" />
+                <path class="flight" pathLength="1" d="M60 60 C 190 220, 340 210, 490 90" />
+                <rect class="tee" x="46" y="52" width="26" height="16" rx="2" />
+                <g class="basket" transform="translate(490 90)"><circle r="11" /><circle r="4.5" /></g>
+                <g class="stops"><circle cx="140" cy="136" r="6" /><circle cx="268" cy="180" r="6" /><circle cx="400" cy="148" r="6" /></g>
+                <g class="map-label">
+                  <text x="154" y="124">Registration</text>
+                  <text x="268" y="218" text-anchor="middle">Practice calendar</text>
+                  <text x="414" y="184">Admin login</text>
+                  <text class="map-label-strong" x="530" y="50" text-anchor="end">~20 revisions</text>
+                </g>
+              </svg>
+              <ul class="tags"><li>Nuxt</li><li>Vue</li><li>TypeScript</li><li>Supabase</li><li>AWS Amplify</li></ul>
+            </div>
+
+            <div class="hole-body">
+              <a class="photo" href="https://www.hamiltonwrestlingclub.com/" target="_blank" rel="noopener noreferrer">
+                <img src="/work/hwc.jpg" width="1055" height="505" loading="lazy" alt="Hamilton Wrestling Club home page: 'Envision yourself as the champion' beside a photo of a wrestler and coach" />
+              </a>
+              <p>
+                A new website for a not-for-profit wrestling club founded in 1967, and its youth
+                program the Jr. Marauders. I designed and built it with the club's board.
+              </p>
+              <ul class="points">
+                <li><strong>Registration and contact.</strong> Adult and youth sign-up with guardian, emergency-contact and consent fields, plus contact forms routed by program.</li>
+                <li><strong>Calendar and admin.</strong> A three-program practice calendar with multi-select filters, and an admin login so volunteers update content themselves.</li>
+                <li><strong>Client delivery.</strong> About 20 revisions from the club's change list, including a 60-year history timeline, team pages and a donation page.</li>
+              </ul>
+              <a class="text-link" href="https://www.hamiltonwrestlingclub.com/" target="_blank" rel="noopener noreferrer">Visit hamiltonwrestlingclub.com<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a>
+            </div>
+          </article>
+
+          <!-- Holes 4 and 5: short holes, side by side -->
+          <div class="short-holes">
+            <article id="hole-4" class="hole-short">
+              <div class="tee-sign">
+                <div class="sign-head">
+                  <span class="hole-no" aria-label="Hole 4">4</span>
+                  <div>
+                    <h3>Grow Community Centre</h3>
+                    <p class="sign-meta">Niagara College <span class="sep">·</span> team of five</p>
+                  </div>
+                </div>
+                <a class="photo" href="https://github.com/samarthharjai/PinewoodGrow/tree/PreSamarth2" target="_blank" rel="noopener noreferrer">
+                  <img src="/work/grow.jpg" width="1110" height="815" loading="lazy" alt="Grow map report: member pins around the centre and a popup for a nearby grocery store" />
+                </a>
+              </div>
+              <p>
+                A member and point-of-sale system for a community food centre, replacing pen-and-paper
+                records. My part: Google Maps address autocomplete and the member map report, which shows
+                where members live and the grocery stores they rely on.
+              </p>
+              <ul class="tags tags-light"><li>ASP.NET Core</li><li>C#</li><li>SQLite</li><li>Google Maps</li></ul>
+              <a class="text-link" href="https://github.com/samarthharjai/PinewoodGrow/tree/PreSamarth2" target="_blank" rel="noopener noreferrer">View the code<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a>
+            </article>
+
+            <article id="hole-5" class="hole-short">
+              <div class="tee-sign">
+                <div class="sign-head">
+                  <span class="hole-no" aria-label="Hole 5">5</span>
+                  <div>
+                    <h3>My first portfolio</h3>
+                    <p class="sign-meta">Personal <span class="sep">·</span> React &amp; three.js</p>
+                  </div>
+                </div>
+                <a class="photo" href="https://github.com/AnaanAndrews/Portfolio" target="_blank" rel="noopener noreferrer">
+                  <img src="/work/portfolio-v1.jpg" width="1055" height="536" loading="lazy" alt="My first portfolio: 'Hi, I'm Anaan. I design & build websites' beside a 3D soda can" />
+                </a>
+              </div>
+              <p>
+                A scrolling 3D portfolio with models I designed and textured in Blender. I wanted everything
+                to be big. The hard parts were keeping the page and the 3D canvas scrolling together, and
+                lighting the models.
+              </p>
+              <ul class="tags tags-light"><li>React</li><li>three.js</li><li>Blender</li><li>Sass</li></ul>
+              <a class="text-link" href="https://github.com/AnaanAndrews/Portfolio" target="_blank" rel="noopener noreferrer">View the code<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills, as the discs in my bag -->
+      <section id="bag" class="bag">
+        <div class="wrap">
+          <h2>What's in my bag</h2>
+          <p class="section-lede">Drivers go far, putters finish the job. Same with a stack.</p>
+
+          <div class="discs">
+            <article class="disc-slot">
+              <div class="disc disc-orange" aria-hidden="true"><span class="disc-type">Driver</span></div>
+              <h3>Front end</h3>
+              <ul><li>Vue &amp; Nuxt</li><li>React &amp; Next.js</li><li>TypeScript</li><li>JavaScript</li><li>HTML, CSS &amp; Sass</li><li>Vuetify, Material UI, Bootstrap</li><li>three.js</li></ul>
+            </article>
+            <article class="disc-slot">
+              <div class="disc disc-yellow" aria-hidden="true"><span class="disc-type">Midrange</span></div>
+              <h3>Back end</h3>
+              <ul><li>ASP.NET Core</li><li>C#</li><li>Node.js</li><li>REST APIs</li><li>Supabase</li><li>Java</li></ul>
+            </article>
+            <article class="disc-slot">
+              <div class="disc disc-white" aria-hidden="true"><span class="disc-type">Putter</span></div>
+              <h3>Data</h3>
+              <ul><li>SQL</li><li>Stored procedures</li><li>SQLite</li><li>SSRS reports</li><li>Power BI</li></ul>
+            </article>
+            <article class="disc-slot">
+              <div class="disc disc-green" aria-hidden="true"><span class="disc-type">Utility</span></div>
+              <h3>Tools &amp; AI</h3>
+              <ul><li>Git &amp; GitHub</li><li>AWS &amp; Netlify</li><li>Linux</li><li>LLM APIs &amp; prompt design</li><li>AI-assisted development</li><li>Blender</li></ul>
+            </article>
           </div>
 
-          <!-- The real basket, and the one I modelled -->
-          <div class="about-pair">
-            <figure class="frame frame-photo">
-              <img src="/work/disc-golf.jpg" width="960" height="1443" loading="lazy"
-                alt="Me throwing a putt toward a disc golf basket, with the disc in mid-air" />
-              <figcaption>I missed that putt :(</figcaption>
+          <div class="rules">
+            <h3>Course rules</h3>
+            <ul><li>Mobile-first design</li><li>WCAG accessibility</li><li>SEO</li><li>Unit testing</li><li>Documentation</li></ul>
+          </div>
+
+          <p class="bag-aside">
+            <svg class="mark mark-bowling" viewBox="0 0 120 110" aria-hidden="true">
+              <path class="mark-fill" d="M90 8 C82 8 80 20 83 30 C85 38 82 44 80 52 C76 66 78 88 84 102 L96 102 C102 88 104 66 100 52 C98 44 95 38 97 30 C100 20 98 8 90 8 Z" />
+              <path class="mark-line" d="M84 34 L96 34 M83.5 39 L96.5 39" />
+              <circle class="mark-solid" cx="46" cy="76" r="28" />
+              <circle class="mark-hole" cx="39" cy="64" r="3.6" /><circle class="mark-hole" cx="50" cy="62" r="3.6" /><circle class="mark-hole" cx="45" cy="73" r="4.2" />
+            </svg>
+            <span>Also in the bag: a bowling ball. Wrong sport.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="clubhouse" class="clubhouse">
+        <div class="wrap clubhouse-grid">
+          <div class="clubhouse-text">
+            <h2>Clubhouse</h2>
+            <p>
+              I'm a full stack developer from Welland, Ontario. I studied Computer Programming and
+              Analysis at Niagara College, then spent four years as Rosa Flora's in-house developer,
+              building everything from the public website to the tools staff use every day.
+            </p>
+            <p>
+              For fun, I'm on a disc golf course. Am I good? No. But the outdoors are beautiful, and
+              there are plenty of fun faces to meet out on a course. That is, when I'm not knee-deep in
+              water looking for a disc, wondering where it all went wrong.
+            </p>
+            <p>
+              This site is hand-built with plain HTML, CSS and JavaScript. The basket is a model I made
+              in Blender, rendered with three.js. Drag it around.
+            </p>
+          </div>
+
+          <div class="clubhouse-pair">
+            <figure class="frame">
+              <!-- the cat, resting on the photo -->
+              <svg class="cat" viewBox="0 0 140 90" aria-hidden="true">
+                <path class="cat-body" d="M18 78 C18 54 23 42 30 35 L33 10 L56 25 C63 23 77 23 84 25 L107 10 L110 35 C117 42 122 54 122 78" />
+                <circle class="cat-eye" cx="54" cy="50" r="3.6" /><circle class="cat-eye" cx="86" cy="50" r="3.6" />
+                <path class="cat-mouth" d="M63 58 Q66.5 62.5 70 58 Q73.5 62.5 77 58" />
+                <ellipse class="cat-blush" cx="44" cy="59" rx="5.5" ry="3" /><ellipse class="cat-blush" cx="96" cy="59" rx="5.5" ry="3" />
+                <ellipse class="cat-paw" cx="46" cy="80" rx="13" ry="8" /><ellipse class="cat-paw" cx="94" cy="80" rx="13" ry="8" />
+              </svg>
+              <img src="/work/disc-golf.jpg" width="960" height="1443" loading="lazy" alt="Anaan throwing a putt toward a disc golf basket, with the disc in mid-air" />
+              <figcaption>I missed that putt.</figcaption>
             </figure>
             <figure class="frame frame-3d">
-              <div id="basket-canvas" class="basket-canvas" role="img"
-                aria-label="3D disc golf basket I modelled in Blender. Drag to rotate."></div>
-              <figcaption>I made that :)</figcaption>
+              <div id="basket-canvas" class="basket-canvas" role="img" aria-label="3D disc golf basket I modelled in Blender. Drag to rotate."></div>
+              <figcaption>I made that one.</figcaption>
             </figure>
           </div>
         </div>
-        <span class="edge-bottom" aria-hidden="true"></span>
       </section>
 
-      <!-- Contact -->
+      <!-- Contact: the last basket -->
       <section id="contact" class="contact">
-        <div class="contact-main">
-        <!-- doodle: a basket, with one that went in -->
-        <svg class="doodle doodle-basket" viewBox="0 0 90 130" aria-hidden="true">
-          <path class="doodle-line" d="M45 20 L45 122 M30 122 L60 122" />
-          <path class="doodle-line doodle-thin" d="M20 18 Q24 44 30 62 M32 18 Q36 44 39 62 M45 18 L45 62 M58 18 Q54 44 51 62 M70 18 Q66 44 60 62" />
-          <ellipse class="doodle-fill doodle-coral" cx="50" cy="58" rx="14" ry="5" transform="rotate(-8 50 58)" />
-          <path class="doodle-fill" d="M14 62 L76 62 L68 86 L22 86 Z" />
-          <path class="doodle-line doodle-thin" d="M18 74 L72 74" />
-          <rect class="doodle-fill" x="14" y="8" width="62" height="11" rx="4" />
-        </svg>
-        <p class="eyebrow"><span class="eyebrow-rule"></span>Get in touch</p>
-        <h2>Hiring?<br />Let's talk<span class="dot">.</span></h2>
-        <p class="contact-sub">
-          I'm looking for my next full-time developer role. If your team builds web apps, I'd love
-          to hear from you. And if you just want to talk disc golf, that's fine too.
-        </p>
-
-        <div class="contact-email">
-          <a href="mailto:AnaanAndrews@gmail.com">AnaanAndrews@gmail.com</a>
-          <button type="button" class="copy-btn" data-copy="AnaanAndrews@gmail.com" aria-label="Copy email address">
-            <span class="copy-label">Copy</span>
-          </button>
-        </div>
-
-        <div class="contact-actions">
-          <a class="btn btn-pill" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Download my resume</a>
-          <a class="btn btn-pill btn-secondary" href="mailto:AnaanAndrews@gmail.com">Email me</a>
-          <a class="btn btn-pill btn-secondary" href="https://www.linkedin.com/in/anaan-andrews-675798190/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-        </div>
-
-        <!-- Decorative: a draft email, styled like the hero's editor window -->
-        <figure class="mail-wrap" aria-hidden="true" data-tilt>
-          <div class="editor-shadow"></div>
-          <div class="mail tilt-target">
-            <div class="editor-bar">
-              <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
-              <span class="editor-tab">New message</span>
+        <div class="wrap contact-grid">
+          <div class="contact-main">
+            <h2>Hiring?<br />Let's talk.</h2>
+            <p class="section-lede">
+              I'm looking for a full-time full stack or IT development role. If your team builds web apps
+              or business systems, I'd love to hear from you. Disc golf chat also welcome.
+            </p>
+            <div class="email-row">
+              <a class="email" href="mailto:AnaanAndrews@gmail.com">AnaanAndrews@gmail.com</a>
+              <button type="button" class="copy-btn" data-copy="AnaanAndrews@gmail.com">
+                <span class="copy-label" aria-live="polite">Copy</span>
+              </button>
             </div>
-            <div class="mail-field"><span class="mail-label">To</span>AnaanAndrews@gmail.com</div>
-            <div class="mail-field"><span class="mail-label">Subject</span><strong>You're hired</strong></div>
+            <div class="actions">
+              <a class="btn" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Download resume</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/anaan-andrews-675798190/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-outline" href="https://github.com/AnaanAndrews" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+
+          <!-- Decorative: the email I'm hoping for -->
+          <figure class="mail" aria-hidden="true">
+            <div class="mail-bar">New message</div>
+            <div class="mail-field"><span>To</span>AnaanAndrews@gmail.com</div>
+            <div class="mail-field"><span>Subject</span><strong>You're hired</strong></div>
             <div class="mail-body">
               <p>Hi Anaan,</p>
               <p>Loved the portfolio. When can you start?</p>
               <p class="mail-sign">Your next team</p>
             </div>
             <div class="mail-foot"><span class="mail-send">Send</span></div>
-          </div>
-        </figure>
+          </figure>
+        </div>
       </section>
     </main>
 
     <footer class="footer">
-      <span>© 2026 Anaan Andrews</span>
-      <span>Built in Welland, Ontario</span>
+      <div class="wrap footer-row">
+        <span>© 2026 Anaan Andrews <span class="sep">·</span> Welland, Ontario</span>
+        <a href="https://github.com/AnaanAndrews/Full-Stack-Portfolio" target="_blank" rel="noopener noreferrer">View this site's code</a>
+      </div>
     </footer>
 
-    <script type="module" src="/code.js"></script>
-    <script type="module" src="/skills.js"></script>
-    <script type="module" src="/tilt.js"></script>
+    <script type="module" src="/course.js"></script>
   </body>
 </html>

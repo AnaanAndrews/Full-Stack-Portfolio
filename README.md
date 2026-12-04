@@ -10,27 +10,27 @@ Built from scratch with plain HTML, CSS and JavaScript, bundled with [Vite](http
 
 ## What's on the page
 
+The site is laid out like a disc golf course: every project is a hole.
+
 | Section | What it shows |
 | --- | --- |
-| **Hero** | A code editor that types out `anaan.js`, one character at a time |
-| **Work** | Hamilton Wrestling Club, Rosa Flora (including the internal tools behind the login), Grow Community Centre and my first portfolio |
-| **Skills** | An interactive web of how my skills connect. Hover a skill to light up its neighbours |
-| **About** | A photo from the disc golf course next to the 3D basket I modelled |
-| **Contact** | Email (with a copy button), LinkedIn and my resume |
+| **Entrance** | Who I am, plus a course map of my projects. Hover a hole and a disc flies down it; click to jump there |
+| **Scorecard** | The whole resume in one table: project, role, years, stack and result |
+| **The holes** | A tee sign per project, with a hole map whose flight line passes through what I built |
+| **What's in my bag** | Skills as discs: drivers (front end), midranges (back end), putters (data), utility (tools & AI) |
+| **Clubhouse** | About me, a photo from the course and the 3D basket I modelled |
+| **Contact** | Email (with a copy button), resume, LinkedIn and GitHub |
 
 ## Details I'm proud of
 
-- **Skills web** (`skills.js`): a hand-rolled SVG layout with no chart library. Groups sit on a ring around me, skills fan out from each group, and overlapping pills are nudged apart before the first paint. The SVG's viewBox is fitted to the nodes, so it scales to any screen. On phones it becomes a vertical tree of chips that pops in as you scroll.
-- **3D basket** (`basket-scene.js`): the three.js scene is loaded only when you scroll near it (dynamic `import()` + `IntersectionObserver`), so the hero never waits on WebGL. It renders only while visible.
-- **Hover tilt** (`tilt.js`): the code editor and the email window lean toward the mouse in 3D, with their shadows following. This uses CSS transforms rather than WebGL, so the text stays sharp.
-- **Angled sections**: the dividers and the dark About section are drawn with `clip-path` polygons, so the edges stay smooth at any width.
-- **Accessibility**: real headings and lists, alt text, a screen-reader version of the skills web, and every animation turned off for `prefers-reduced-motion`.
+- **Course map** (`course.js`): SVG fairways with real links on top. A hovered or focused hole throws a disc along its flight path with `getPointAtLength`.
+- **Hole maps**: each flight line draws itself once as the sign scrolls into view (`pathLength` + `stroke-dashoffset`).
+- **3D basket** (`basket-scene.js`): the three.js scene is loaded only when you scroll near it (dynamic `import()` + `IntersectionObserver`), so the page never waits on WebGL.
+- **Accessibility**: real headings, a real `<table>` for the scorecard, alt text, keyboard-reachable map pins, and every animation turned off for `prefers-reduced-motion`.
 
 ## Design
 
-- **Palette:** forest, cream and coral in a 60/30/10 split. Cream for surfaces, forest for text and dark panels, coral only for accents.
-- **Type:** Bebas Neue for headings, Roboto for body text, JetBrains Mono for code, and Caveat for the handwritten notes.
-- **Doodles:** small outline drawings (a cat on the divider, a disc, a basket, pine trees) drawn as inline SVG.
+See [DESIGN.md](DESIGN.md). In short: course-green sign plates on cool aluminum, basket yellow for hole numbers and the main button, disc orange for anything in flight. Overpass (a road-sign face) for type, Caveat for pencil notes. Self-hosted fonts in `public/fonts/`.
 
 ## Run it locally
 
@@ -55,9 +55,8 @@ npm run preview  # serve the build locally
 | --- | --- |
 | `index.html` | The page |
 | `public/styles.css` | All styles. The palette is at the top |
-| `code.js` | Hero typing animation, copy-email button, lazy-loads the 3D basket |
-| `skills.js` | Skills web layout, hover highlighting and the mobile tree animation |
-| `tilt.js` | Hover tilt for the editor and email windows |
+| `course.js` | Course map disc flights, hole maps drawing in, copy-email button, lazy-loads the 3D basket |
+| `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design system |
 | `basket-scene.js` | three.js scene for the basket |
 | `public/basket.glb` | The basket model, exported from Blender |
 | `public/work/` | Project screenshots and photos |
