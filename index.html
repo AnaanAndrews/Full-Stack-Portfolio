@@ -220,6 +220,23 @@
         </div>
       </section>
 
+      <!-- Divider with a cat resting its paws on it -->
+      <div class="divider-wrap" aria-hidden="true">
+        <div class="divider"></div>
+        <svg class="divider-cat" viewBox="0 0 140 90">
+          <!-- head and ears in one outline; the line covers the bottom -->
+          <path class="cat-body" d="M18 78 C18 54 23 42 30 35 L33 10 L56 25 C63 23 77 23 84 25 L107 10 L110 35 C117 42 122 54 122 78" />
+          <circle class="cat-eye" cx="54" cy="50" r="3.6" />
+          <circle class="cat-eye" cx="86" cy="50" r="3.6" />
+          <path class="cat-mouth" d="M63 58 Q66.5 62.5 70 58 Q73.5 62.5 77 58" />
+          <ellipse class="cat-blush" cx="44" cy="59" rx="5.5" ry="3" />
+          <ellipse class="cat-blush" cx="96" cy="59" rx="5.5" ry="3" />
+          <!-- paws resting on the line -->
+          <ellipse class="cat-paw cat-paw-l" cx="46" cy="80" rx="13" ry="8" />
+          <ellipse class="cat-paw cat-paw-r" cx="94" cy="80" rx="13" ry="8" />
+        </svg>
+      </div>
+
       <!-- Skills: a connected web (desktop), grouped lists (mobile + screen readers) -->
       <section id="skills" class="skills">
         <header class="section-head">
@@ -276,10 +293,12 @@
             </figure>
           </div>
         </div>
+        <span class="edge-bottom" aria-hidden="true"></span>
       </section>
 
       <!-- Contact -->
       <section id="contact" class="contact">
+        <div class="contact-main">
         <p class="eyebrow"><span class="eyebrow-rule"></span>Get in touch</p>
         <h2>Hiring?<br />Let's talk<span class="dot">.</span></h2>
         <p class="contact-sub">
@@ -299,6 +318,26 @@
           <a class="btn btn-pill btn-secondary" href="mailto:AnaanAndrews@gmail.com">Email me</a>
           <a class="btn btn-pill btn-secondary" href="https://www.linkedin.com/in/anaan-andrews-675798190/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
+        </div>
+
+        <!-- Decorative: a draft email, styled like the hero's editor window -->
+        <figure class="mail-wrap" aria-hidden="true">
+          <div class="editor-shadow"></div>
+          <div class="mail">
+            <div class="editor-bar">
+              <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
+              <span class="editor-tab">New message</span>
+            </div>
+            <div class="mail-field"><span class="mail-label">To</span>AnaanAndrews@gmail.com</div>
+            <div class="mail-field"><span class="mail-label">Subject</span><strong>You're hired</strong></div>
+            <div class="mail-body">
+              <p>Hi Anaan,</p>
+              <p>Loved the portfolio. When can you start?</p>
+              <p class="mail-sign">Your next team</p>
+            </div>
+            <div class="mail-foot"><span class="mail-send">Send</span></div>
+          </div>
+        </figure>
       </section>
     </main>
 

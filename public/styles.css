@@ -391,7 +391,8 @@ h1, h2, .brand, .marquee-track {
    coral stripe and, after a cream gap the same width as the stripe, the forest fill. */
 .section-dark {
   --gutter: 20px;
-  --slope: 56px;   /* how far the edge drops from right to left */
+  --slope: 56px;   /* how far the top edge drops from right to left */
+  --slope-b: 36px; /* same for the bottom edge: a slightly gentler angle */
   --stripe: 6px;
   --gap: 6px;
   position: relative;
@@ -416,12 +417,75 @@ h1, h2, .brand, .marquee-track {
   clip-path: polygon(
     0 calc(var(--slope) + var(--stripe) + var(--gap)),
     100% calc(var(--stripe) + var(--gap)),
-    100% 100%,
+    100% calc(100% - var(--slope-b) - var(--stripe) - var(--gap)),
+    0 calc(100% - var(--stripe) - var(--gap))
+  );
+}
+/* forest line below the section, after a cream gap */
+.section-dark .edge-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--forest);
+  clip-path: polygon(
+    0 calc(100% - var(--stripe)),
+    100% calc(100% - var(--slope-b) - var(--stripe)),
+    100% calc(100% - var(--slope-b)),
     0 100%
   );
 }
 .section-dark h2 { color: var(--cream); }
 .section-dark .eyebrow { color: rgba(245, 239, 226, 0.8); }
+
+/* ---------- Divider (Work → Skills): an angled forest line across the page ---------- */
+.divider-wrap {
+  --slope: 40px;
+  --stripe: 6px;
+  --cat-x: 0.74;   /* where along the line the cat sits (0 = left, 1 = right) */
+  --cat-w: 90px;
+  position: relative;
+  margin: 110px 0 90px;
+}
+.divider {
+  height: calc(var(--slope) + var(--stripe));
+  background: var(--forest);
+  clip-path: polygon(0 var(--slope), 100% 0, 100% var(--stripe), 0 calc(var(--slope) + var(--stripe)));
+}
+/* Sits on the line: the line's top at --cat-x is slope × (1 − x).
+   The paws' centre line (y 80 of 90 in the drawing) is pinned there, tilted to match. */
+.divider-cat {
+  position: absolute;
+  left: calc(var(--cat-x) * 100%);
+  top: calc(var(--slope) * (1 - var(--cat-x)) + 2px);
+  width: var(--cat-w);
+  overflow: visible;
+  transform-origin: 50% 88.9%;
+  transform: translate(-50%, -88.9%) rotate(atan2(calc(var(--slope) * -1), 100vw));
+}
+.cat-body, .cat-paw {
+  fill: var(--cream);
+  stroke: var(--forest);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cat-eye { fill: var(--forest); }
+.cat-mouth { fill: none; stroke: var(--forest); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cat-blush { fill: var(--coral); opacity: 0.45; }
+
+/* paws take turns tapping the line */
+.cat-paw { transform-box: fill-box; transform-origin: center; animation: cat-tap 2.4s ease-in-out infinite; }
+.cat-paw-r { animation-delay: 0.3s; }
+@keyframes cat-tap {
+  0%, 70%, 100% { transform: translateY(0); }
+  78% { transform: translateY(-5px); }
+  86% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .cat-paw { animation: none; } }
+@media (min-width: 1024px) {
+  .divider-wrap { --slope: 64px; --cat-w: 120px; margin: 150px 0 110px; }
+}
 
 /* ---------- Skills web ---------- */
 .skills {
@@ -600,6 +664,47 @@ h1, h2, .brand, .marquee-track {
 
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
+/* draft-email graphic beside the contact text */
+.contact { display: grid; gap: 64px; align-items: center; }
+.mail-wrap { position: relative; margin: 0 18px 0 0; max-width: 520px; }
+.mail {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffaf0;
+  border: 1px solid var(--rule);
+  box-shadow: 0 30px 60px -20px rgba(20, 42, 30, 0.45);
+}
+.mail-field {
+  display: flex;
+  gap: 14px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.98rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mail-label { min-width: 4.5em; color: var(--muted); font-weight: 300; }
+.mail-field strong { font-weight: 500; }
+.mail-body { padding: 20px 22px 8px; font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
+.mail-body p { margin: 0 0 12px; }
+.mail-sign { font: 600 1.6rem "Caveat", cursive; color: var(--forest); }
+.mail-foot { padding: 6px 22px 22px; }
+.mail-send {
+  display: inline-block;
+  padding: 0.55rem 1.5rem;
+  border-radius: 999px;
+  background: var(--coral);
+  font-weight: 500;
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .contact { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: 80px; }
+  .contact h2 { font-size: clamp(3.6rem, 7vw, 6.5rem); } /* half-width column now */
+  .mail-wrap { transform: rotate(2deg); justify-self: end; width: 100%; }
+}
+
 /* ---------- Footer ---------- */
 .footer {
   display: flex;
@@ -678,7 +783,7 @@ h1, h2, .brand, .marquee-track {
 
 @media (min-width: 1024px) {
   .about { padding-inline: 64px; }
-  .section-dark { --slope: 88px; }
+  .section-dark { --slope: 88px; --slope-b: 60px; }
   /* text on the left, the photo and the basket side by side on the right */
   .about-inner {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
