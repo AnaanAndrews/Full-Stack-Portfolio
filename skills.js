@@ -194,6 +194,25 @@ function place({ nodes, links }, time = 0) {
   }
 }
 
+// Phones: pop the skill tree in, group by group, the first time it scrolls into view.
+// CSS only hides/animates it when motion is allowed; this sets the stagger and the trigger.
+const list = document.querySelector(".skills-list");
+if (list && "IntersectionObserver" in window) {
+  list.querySelector(".skills-root")?.style.setProperty("--d", 0);
+  list.querySelectorAll(".skills-group").forEach((group, g) => {
+    const start = 200 + g * 220;
+    group.querySelector("h3").style.setProperty("--d", start);
+    group.querySelectorAll("li").forEach((li, k) => li.style.setProperty("--d", start + 80 + k * 45));
+  });
+  list.classList.add("will-pop");
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    list.classList.add("is-in");
+    io.disconnect();
+  }, { threshold: 0.15 });
+  io.observe(list);
+}
+
 if (container) {
   document.fonts.ready.then(() => {
     const graph = build();

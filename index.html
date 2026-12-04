@@ -23,9 +23,9 @@
         </div>
 
         <!-- Code editor: types out anaan.js -->
-        <div class="editor-wrap">
+        <div class="editor-wrap" data-tilt>
           <div class="editor-shadow" aria-hidden="true"></div>
-          <figure class="editor" aria-label="A code editor showing anaan.js">
+          <figure class="editor tilt-target" aria-label="A code editor showing anaan.js">
             <div class="editor-bar">
               <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
               <span class="editor-tab">anaan.js</span>
@@ -249,13 +249,15 @@
           <circle class="doodle-hole" cx="45" cy="73" r="4.2" />
         </svg>
 
+        <!-- Phones: the web as a vertical tree. Desktop: screen readers only. -->
         <div class="skills-list">
-          <div><h3>Front end</h3><p>Vue · Nuxt · React · Next.js · TypeScript · JavaScript · HTML &amp; CSS · Sass · three.js</p></div>
-          <div><h3>Back end</h3><p>ASP.NET Core · C# · Node.js · REST APIs · Supabase</p></div>
-          <div><h3>Data</h3><p>SQL · SQLite · Data Analytics · Power BI · Reporting</p></div>
-          <div><h3>Design &amp; SEO</h3><p>Web Design · SEO · Accessibility · Responsive · Blender</p></div>
-          <div><h3>DevOps</h3><p>Git &amp; GitHub · AWS · Netlify · Linux</p></div>
-          <div><h3>AI</h3><p>LLM APIs · Prompt design · AI-assisted dev</p></div>
+          <div class="skills-root" aria-hidden="true">Anaan</div>
+          <div class="skills-group"><h3>Front end</h3><ul><li>Vue</li><li>Nuxt</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>Sass</li><li>three.js</li></ul></div>
+          <div class="skills-group"><h3>Back end</h3><ul><li>ASP.NET Core</li><li>C#</li><li>Node.js</li><li>REST APIs</li><li>Supabase</li></ul></div>
+          <div class="skills-group"><h3>Data</h3><ul><li>SQL</li><li>SQLite</li><li>Data Analytics</li><li>Power BI</li><li>Reporting</li></ul></div>
+          <div class="skills-group"><h3>Design &amp; SEO</h3><ul><li>Web Design</li><li>SEO</li><li>Accessibility</li><li>Responsive</li><li>Blender</li></ul></div>
+          <div class="skills-group"><h3>DevOps</h3><ul><li>Git &amp; GitHub</li><li>AWS</li><li>Netlify</li><li>Linux</li></ul></div>
+          <div class="skills-group"><h3>AI</h3><ul><li>LLM APIs</li><li>Prompt design</li><li>AI-assisted dev</li></ul></div>
         </div>
       </section>
 
@@ -353,9 +355,9 @@
         </div>
 
         <!-- Decorative: a draft email, styled like the hero's editor window -->
-        <figure class="mail-wrap" aria-hidden="true">
+        <figure class="mail-wrap" aria-hidden="true" data-tilt>
           <div class="editor-shadow"></div>
-          <div class="mail">
+          <div class="mail tilt-target">
             <div class="editor-bar">
               <span class="dot-btn"></span><span class="dot-btn"></span><span class="dot-btn"></span>
               <span class="editor-tab">New message</span>
@@ -380,5 +382,6 @@
 
     <script type="module" src="/code.js"></script>
     <script type="module" src="/skills.js"></script>
+    <script type="module" src="/tilt.js"></script>
   </body>
 </html>

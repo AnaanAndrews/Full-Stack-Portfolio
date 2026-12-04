@@ -122,6 +122,24 @@ h1, h2, .brand {
 /* ---------- Code editor ---------- */
 .editor-wrap { position: relative; }
 
+/* 3D tilt toward the mouse (angles set by tilt.js). The striped shadow tilts too,
+   and slides the opposite way from the pointer, like a shadow cast from above. */
+[data-tilt] { --rx: 0deg; --ry: 0deg; --sx: 0px; --sy: 0px; }
+[data-tilt] .tilt-target,
+[data-tilt] .editor-shadow {
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* no will-change: it makes Chrome stretch a flat snapshot, which smears thin lines */
+}
+[data-tilt] .tilt-target {
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+}
+[data-tilt] .editor-shadow {
+  transform: translate(calc(18px + var(--sx)), calc(18px + var(--sy)))
+    perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+}
+[data-tilt].is-tilting .tilt-target,
+[data-tilt].is-tilting .editor-shadow { transition-duration: 120ms; }
+
 /* Offset block behind the window, in the HWC angled-stripe spirit */
 .editor-shadow {
   position: absolute;
@@ -514,16 +532,91 @@ h1, h2, .brand {
 }
 .skills-web { display: none; }
 
-/* grouped list: phones, and always available to screen readers */
-.skills-list { display: grid; gap: 22px; }
+/* Phones: the web as a vertical tree. A spine runs down from the coral "Anaan"
+   circle; each group branches off it as a forest pill with its skills as chips.
+   Also the screen-reader version on desktop. */
+.skills-list {
+  --spine: 31px; /* x of the spine: centre of the root circle */
+  position: relative;
+  display: grid;
+  gap: 28px;
+}
+.skills-list::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--spine) - 1.5px);
+  top: 40px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--forest);
+  opacity: 0.55;
+}
+.skills-root {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--coral);
+  font: 1.25rem "Bebas Neue", sans-serif;
+  color: #fff;
+}
+.skills-group { position: relative; padding-left: 58px; }
+/* branch from the spine to the group pill */
+.skills-group::before {
+  content: "";
+  position: absolute;
+  left: var(--spine);
+  top: 19px;
+  width: 30px;
+  height: 3px;
+  background: var(--forest);
+  opacity: 0.55;
+}
 .skills-list h3 {
-  margin: 0 0 4px;
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 16px 4px;
+  border-radius: 999px;
+  background: var(--forest);
   font-family: "Bebas Neue", sans-serif;
   font-weight: 400;
-  font-size: 1.7rem;
-  color: var(--forest);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--cream);
 }
-.skills-list p { margin: 0; line-height: 1.7; color: var(--muted); }
+.skills-list ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.skills-list li {
+  padding: 6px 13px;
+  border: 1.5px solid rgba(31, 61, 44, 0.35);
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--forest);
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.skills-list li:active { background: var(--coral); border-color: var(--coral); color: #fff; }
+
+/* pop in, group by group, when the section scrolls into view (skills.js adds .is-in) */
+@media (prefers-reduced-motion: no-preference) {
+  .skills-list.will-pop .skills-root,
+  .skills-list.will-pop h3,
+  .skills-list.will-pop li { opacity: 0; transform: scale(0.6); }
+  .skills-list.will-pop::before { transform: scaleY(0); transform-origin: top; }
+  .skills-list.is-in::before { transform: scaleY(1); transition: transform 900ms ease; }
+  .skills-list.is-in .skills-root,
+  .skills-list.is-in h3,
+  .skills-list.is-in li {
+    opacity: 1;
+    transform: none;
+    transition: opacity 300ms ease, transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+}
 
 /* fits in one screen: scales down instead of running past the fold */
 .web { display: block; width: 100%; height: auto; max-height: 88vh; overflow: visible; }
@@ -679,19 +772,21 @@ h1, h2, .brand {
 /* draft-email graphic beside the contact text */
 .contact { display: grid; gap: 64px; align-items: center; }
 .mail-wrap { position: relative; margin: 0 18px 0 0; max-width: 520px; }
+/* No borders and no overflow clipping here: in Chrome, thin borders inside a
+   3D-tilted, clipped box can smear into thick wedges. Outline and dividers are
+   drawn with box-shadow and a background line instead. */
 .mail {
   position: relative;
   border-radius: 14px;
-  overflow: hidden;
   background: #fffaf0;
-  border: 1px solid var(--rule);
-  box-shadow: 0 30px 60px -20px rgba(20, 42, 30, 0.45);
+  box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -20px rgba(20, 42, 30, 0.45);
 }
+.mail .editor-bar { border-radius: 14px 14px 0 0; }
 .mail-field {
   display: flex;
   gap: 14px;
   padding: 14px 22px;
-  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(#e2dccd, #e2dccd) bottom / 100% 1px no-repeat;
   font-size: 0.98rem;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -776,6 +871,16 @@ h1, h2, .brand {
   letter-spacing: 0.02em;
 }
 .intranet-grid p { margin: 0; font-size: 0.9rem; font-weight: 300; line-height: 1.55; color: rgba(245, 239, 226, 0.8); }
+
+/* phones: the panel runs edge to edge, with the bottom slanted parallel to the top */
+@media (max-width: 767px) {
+  .intranet {
+    margin-inline: -20px; /* cancel .work's side padding */
+    padding: 64px 20px 64px;
+    border-radius: 0;
+    clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+  }
+}
 
 /* ---------- Tablet ---------- */
 @media (min-width: 768px) {
