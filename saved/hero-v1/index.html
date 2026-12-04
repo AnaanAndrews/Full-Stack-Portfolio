@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anaan Andrews Â· Full Stack Developer</title>
+    <meta name="description" content="Anaan Andrews, full stack developer in Welland, Ontario. Vue/Nuxt, React/Next.js, TypeScript, ASP.NET Core and SQL." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/saved/hero-v1/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a class="brand" href="#top">Anaan Andrews<span class="brand-dot">.</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-pill btn-small" href="/resume.pdf" download="AnaanAndrewsResume.pdf">Resume</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Hi, I'm Anaan Andrews</p>
+          <h1>Full Stack<br />Developer</h1>
+          <p class="hero-sub">
+            Four years building production web apps in Vue/Nuxt, React/Next.js, TypeScript and
+            ASP.NET Core, from the database to the deploy.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-pill" href="#work">See my work</a>
+            <a class="btn btn-pill btn-secondary" href="#contact">Get in touch</a>
+          </div>
+
+          <ul class="hero-stats">
+            <li><span class="stat-num">40%</span><span class="stat-label">faster rosaflora.com after my rebuild</span></li>
+            <li><span class="stat-num">10x</span><span class="stat-label">growth in search impressions</span></li>
+            <li><span class="stat-num">100+</span><span class="stat-label">SQL reports automated</span></li>
+          </ul>
+        </div>
+
+        <!-- Right side: the basket, cut on an angle like the HWC hero -->
+        <div class="hero-visual">
+          <div id="basket-canvas" class="basket-canvas" aria-label="3D disc golf basket, drag to rotate" role="img"></div>
+          <p class="visual-caption">Modeled in Blender Â· rendered with three.js Â· drag to spin</p>
+        </div>
+        <div class="hero-line hero-line-dark" aria-hidden="true"></div>
+        <div class="hero-line hero-line-accent" aria-hidden="true"></div>
+      </section>
+
+      <!-- Angled stripe divider into the next section -->
+      <div class="stripe-divider" aria-hidden="true">
+        <svg class="stripe stripe-dark" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,90L1440,30L1440,38L0,98Z" /></svg>
+        <svg class="stripe stripe-accent" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,106L1440,46L1440,54L0,114Z" /></svg>
+        <svg class="stripe-fill" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,122L1440,62L1440,160L0,160Z" /></svg>
+      </div>
+
+      <section id="work" class="next-placeholder">
+        <p class="eyebrow">Up next</p>
+        <h2>Selected Work</h2>
+      </section>
+    </main>
+
+    <script type="module" src="/saved/hero-v1/hero.js"></script>
+  </body>
+</html>
+

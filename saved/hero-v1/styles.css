@@ -1,0 +1,291 @@
+/* 60 / 30 / 10: cream (surfaces) · forest (text, 3D panel, edge line) · coral (accents only).
+   Layout language from the HWC site. */
+:root {
+  --cream: #f5efe2;
+  --cream-deep: #ebe3d1;
+  --forest: #1f3d2c;
+  --forest-light: #2d5640;
+  --forest-deep: #142a1e;
+  --coral: #f15946;
+  --coral-dark: #d94632;
+
+  --accent: var(--coral);
+  --accent-dark: var(--coral-dark);
+  --ink: var(--forest-deep);
+  --paper: var(--cream);
+  --muted: #4d6356;
+  --rule: rgba(31, 61, 44, 0.15);
+
+  --nav-height: 64px;
+  --stripe: 6px;          /* line weight of the angled edge lines */
+  --cut-top: 58%;         /* where the angled edge meets the top of the hero */
+  --cut-bottom: 50%;      /* and the bottom */
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, .brand, .stat-num {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  border: 1.5px solid transparent;
+  font: 500 1rem/1.2 "Roboto", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.btn-pill {
+  border-radius: 999px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-pill:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--forest);
+  color: var(--forest);
+}
+.btn-secondary:hover { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+
+.btn-small { padding: 0.5rem 1.2rem; font-size: 0.9rem; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-inline: 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  font-size: 1.9rem;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+}
+.brand-dot { color: var(--accent); }
+
+.nav-links { display: none; gap: 28px; }
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* ---------- Hero (mobile first: text, then the model below an angled top edge) ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  padding: 40px 20px 32px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 300;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.6rem, 12vw, 7.5rem);
+  line-height: 0.92;
+  color: var(--ink);
+}
+
+.hero-sub {
+  max-width: 34rem;
+  margin: 20px 0 28px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 36px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--rule);
+  max-width: 34rem;
+}
+.hero-stats li { display: flex; flex-direction: column; gap: 4px; }
+.stat-num { font-size: 2.4rem; line-height: 1; color: var(--accent); }
+.stat-label { font-size: 0.8rem; line-height: 1.35; color: var(--muted); }
+
+.hero-visual {
+  position: relative;
+  height: 56vh;
+  min-height: 360px;
+  background: radial-gradient(circle at 50% 45%, var(--forest-light) 0%, var(--forest) 55%, var(--forest-deep) 100%);
+  clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+}
+
+.basket-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 800ms ease;
+  cursor: grab;
+}
+.basket-canvas.is-loaded { opacity: 1; }
+.basket-canvas:active { cursor: grabbing; }
+
+.visual-caption {
+  position: absolute;
+  right: 20px;
+  bottom: 56px;
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 226, 0.6);
+  pointer-events: none;
+}
+
+.hero-line { display: none; }
+
+/* ---------- Stripe divider (HWC-style, two lines then the fill) ---------- */
+.stripe-divider {
+  position: relative;
+  z-index: 5;
+  height: 72px;
+  margin-top: -72px;
+  line-height: 0;
+}
+.stripe-divider svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.stripe-dark path { fill: var(--forest-deep); }
+.stripe-accent path { fill: var(--accent); }
+.stripe-fill path { fill: var(--paper); }
+
+.next-placeholder {
+  padding: 48px 20px 120px;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.next-placeholder h2 { margin: 0; font-size: 3rem; line-height: 1; }
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  .navbar { padding-inline: 48px; }
+  .nav-links { display: flex; }
+  .hero-content { padding: 64px 48px 40px; }
+  .next-placeholder { padding-inline: 48px; }
+}
+
+/* ---------- Desktop: text left, model right, split on an angle ---------- */
+@media (min-width: 1024px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: calc(100vh - var(--nav-height));
+    min-height: 640px;
+  }
+
+  .hero-content {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding: 48px 72px 96px max(64px, calc((100vw - 1400px) / 2));
+  }
+
+  .hero-visual {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    height: 100%;
+    min-height: 0;
+    clip-path: polygon(var(--cut-top) 0, 100% 0, 100% 100%, var(--cut-bottom) 100%);
+  }
+
+  /* Put the canvas over the visible part only, so the model centres in it */
+  .basket-canvas { left: calc(var(--cut-bottom) - 2%); }
+
+  .visual-caption { bottom: 88px; right: 32px; }
+
+  /* Black line hugging the cut, then a coral line with a white gap (as on HWC) */
+  .hero-line {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .hero-line-dark {
+    background: var(--forest-deep);
+    clip-path: polygon(
+      calc(var(--cut-top) - var(--stripe)) 0, var(--cut-top) 0,
+      var(--cut-bottom) 100%, calc(var(--cut-bottom) - var(--stripe)) 100%
+    );
+  }
+  .hero-line-accent {
+    background: var(--accent);
+    clip-path: polygon(
+      calc(var(--cut-top) - var(--stripe) * 3) 0, calc(var(--cut-top) - var(--stripe) * 2) 0,
+      calc(var(--cut-bottom) - var(--stripe) * 2) 100%, calc(var(--cut-bottom) - var(--stripe) * 3) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .basket-canvas, .btn, .nav-links a::after { transition: none; }
+}
