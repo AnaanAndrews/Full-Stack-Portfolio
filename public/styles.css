@@ -438,6 +438,30 @@ h1, h2, .brand, .marquee-track {
 .section-dark h2 { color: var(--cream); }
 .section-dark .eyebrow { color: rgba(245, 239, 226, 0.8); }
 
+/* ---------- Doodles: small drawings in the same style as the divider cat ---------- */
+.section-head, .contact-main, .skills, .about-head { position: relative; }
+.doodle { position: absolute; display: none; overflow: visible; pointer-events: none; }
+.doodle-fill { fill: var(--cream); stroke: var(--forest); stroke-width: 3.5; stroke-linejoin: round; }
+.doodle-line { fill: none; stroke: var(--forest); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.doodle-thin { stroke-width: 2.5; }
+.doodle-coral { fill: var(--coral); }
+.doodle-solid { fill: var(--forest); }
+.doodle-hole { fill: var(--cream); }
+/* on the forest background the colours flip */
+.doodle-dark .doodle-fill { fill: var(--forest); stroke: var(--cream); }
+.doodle-dark .doodle-line { stroke: var(--cream); }
+.doodle-dark .doodle-solid { fill: var(--cream); }
+
+.doodle-code    { right: 0;   top: 14px;    width: 58px; transform: rotate(6deg); }
+.doodle-disc    { right: 0;   top: 30px;    width: 98px; }
+.doodle-basket  { right: 0;   top: 0;       width: 63px; transform: rotate(-4deg); }
+.doodle-bowling { left: 20px; bottom: 50px; width: 72px; transform: rotate(-4deg); }
+.doodle-moon    { right: 0;   top: 0;       width: 50px; }
+.doodle-pines   { position: static; width: 120px; margin-top: 36px; }
+
+/* only where there's room beside the headings */
+@media (min-width: 768px) { .doodle { display: block; } }
+
 /* ---------- Divider (Work → Skills): an angled forest line across the page ---------- */
 .divider-wrap {
   --slope: 40px;
