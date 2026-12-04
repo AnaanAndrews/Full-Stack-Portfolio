@@ -59,6 +59,6 @@ npm run preview  # serve the build locally
 | `basket-scene.js` | three.js scene for the basket |
 | `public/basket.glb` | The basket model, exported from Blender |
 | `public/work/` | Project screenshots and photos |
-| `public/resume.pdf` | My resume |
+| `public/Anaan Andrews Resume 2027.pdf` | My resume |
 | `saved/` | Earlier hero experiments |
 | `basket.html`, `main.js` | A bare page that only shows the 3D basket |

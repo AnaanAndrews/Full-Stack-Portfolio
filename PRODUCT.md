@@ -27,7 +27,7 @@ Visitors are usually on a desktop during hiring work, sometimes on a phone from 
 - Static site: Vite multi-page build, vanilla HTML/CSS/JS, three.js. No UI framework. Deployed on Netlify (`npm run build`, publish `dist`).
 - Sections today: hero, work (Hamilton Wrestling Club, Rosa Flora + internal tools, Grow Community Centre, first portfolio), skills, about, contact.
 - Rosa Flora's internal tools are not public; they are described, never shown.
-- Contact: email (AnaanAndrews@gmail.com, with copy button), LinkedIn, GitHub (AnaanAndrews), resume PDF at `/resume.pdf`.
+- Contact: email (AnaanAndrews@gmail.com, with copy button), LinkedIn, GitHub (AnaanAndrews), resume PDF at `/Anaan Andrews Resume 2027.pdf`.
 
 ## Brand Commitments
 
@@ -38,7 +38,7 @@ Visitors are usually on a desktop during hiring work, sometimes on a phone from 
 
 ## Evidence on Hand
 
-- Resume: `public/resume.pdf` (2027 version).
+- Resume: `public/Anaan Andrews Resume 2027.pdf` (2027 version).
 - Screenshots: `public/work/hwc.jpg`, `rosaflora.jpg`, `grow.jpg`, `portfolio-v1.jpg`; photo `public/work/disc-golf.jpg`.
 - 3D basket model `public/basket.glb` (modelled in Blender).
 - Real metrics (from resume): rosaflora.com 40% faster; search impressions 10x, new-user click rate +30%, session length +15%; 100+ SQL reports; ~20 client revisions for HWC; 4+ years; club founded 1967.
