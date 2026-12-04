@@ -1,4 +1,4 @@
-/* 60 / 30 / 10: cream (surfaces) · forest (text, editor, band) · coral (accents only).
+/* 60 / 30 / 10: cream (surfaces) · forest (text, editor, dark sections) · coral (accents only).
    Layout language from the HWC site: angled bands, Bebas Neue + Roboto, pill buttons. */
 :root {
   --cream: #f5efe2;
@@ -28,7 +28,7 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, .brand, .marquee-track {
+h1, h2, .brand {
   font-family: "Bebas Neue", sans-serif;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -197,37 +197,25 @@ h1, h2, .brand, .marquee-track {
 }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* ---------- Angled band + marquee ---------- */
+/* ---------- Angled coral line under the hero ---------- */
+/* coral line, a cream gap the same width, then a forest line.
+   Drawn with clip-path (smooth edges) rather than a rotated gradient (jagged). */
 .band {
+  --slope: 4.4vw; /* about 2.5° across the page */
   position: relative;
-  width: 110vw;
-  margin: 56px 0 0 -5vw;
-  transform: rotate(-2.5deg);
+  height: calc(var(--slope) + 18px);
+  margin-top: 40px;
 }
-.band-line { height: 6px; background: var(--coral); margin-bottom: 6px; }
-.band-body { background: var(--forest); padding: 30px 0; overflow: hidden; }
-
-.marquee { display: flex; width: max-content; animation: scroll 38s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-.marquee-track {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 2rem;
-  line-height: 1;
-  color: var(--cream);
-}
-.marquee-track li { display: flex; align-items: center; white-space: nowrap; }
-.marquee-track li::after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  margin-inline: 36px;
+.band::before,
+.band::after { content: ""; position: absolute; inset: 0; }
+.band::before {
   background: var(--coral);
-  transform: rotate(45deg);
+  clip-path: polygon(0 var(--slope), 100% 0, 100% 6px, 0 calc(var(--slope) + 6px));
 }
-@keyframes scroll { to { transform: translateX(-50%); } }
+.band::after {
+  background: var(--forest);
+  clip-path: polygon(0 calc(var(--slope) + 12px), 100% 12px, 100% 18px, 0 calc(var(--slope) + 18px));
+}
 
 .eyebrow {
   display: flex;
@@ -853,6 +841,6 @@ h1, h2, .brand, .marquee-track {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee, .cursor { animation: none; }
+  .cursor { animation: none; }
   .btn, .nav-links a::after, .browser { transition: none; }
 }

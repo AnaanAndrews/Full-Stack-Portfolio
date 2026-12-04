@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript, built with [Vite](https://vite.dev). The only ru
 
 ## Sections
 
-- **Hero**: a code editor that types out `anaan.js`, plus a scrolling band of skills
+- **Hero**: a code editor that types out `anaan.js`
 - **Work**: Hamilton Wrestling Club, Rosa Flora (including the internal tools), Grow Community Centre and my first portfolio
 - **Skills**: an interactive web of how my skills connect (`skills.js`)
 - **About**: a photo from the disc golf course next to the 3D basket (`basket-scene.js`)
