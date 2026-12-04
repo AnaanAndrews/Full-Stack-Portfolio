@@ -245,10 +245,16 @@ main { position: relative; z-index: 1; padding-bottom: 18vh; }
 .project-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
 .project-head h3 { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 850; text-transform: uppercase; }
 .meta { font: 500 0.85rem/1.4 var(--mono); color: var(--soft); }
-.project-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 48px); margin-top: 32px; align-items: start; }
+/* Screenshot across the full card, then the story beside the list underneath. */
+.project-grid { display: grid; gap: 32px; margin-top: 32px; }
+@media (min-width: 961px) {
+  .project-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 64px); align-content: start; }
+  .project-text > :not(.points) { grid-column: 1; }
+  .project-text > .points { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+}
 .shot { margin: 0; border-radius: 10px; overflow: hidden; background: #0b1026; box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.6); }
 .shot img { display: block; width: 100%; }
-.result { font: 800 clamp(1.5rem, 2.4vw, 1.9rem)/1.05 var(--display); text-transform: uppercase; color: var(--lamp); letter-spacing: 0.01em; }
+.result { font: 750 clamp(1.4rem, 2.2vw, 1.7rem)/1.15 var(--display); color: var(--lamp); letter-spacing: 0.01em; max-width: 34ch; text-wrap: balance; }
 .project-text > * + * { margin-top: 16px; }
 .project-text p:not(.result) { color: var(--soft); }
 .points { margin: 0; padding: 0; list-style: none; }
@@ -263,7 +269,17 @@ main { position: relative; z-index: 1; padding-bottom: 18vh; }
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); width: min(var(--panel-w), 100% - 2 * var(--gutter)); margin: 16vh auto 0; }
 .pair .panel { width: 100%; margin: 0; }
+/* Side by side, the two cards share rows: titles, screenshots, text and links line up. */
+@media (min-width: 961px) {
+  .pair { grid-template-rows: auto auto 1fr auto; row-gap: 0; }
+  .pair .panel { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .pair .project-head { align-content: end; }
+  .pair .specs { align-self: start; display: grid; gap: 14px; }
+  .pair .specs > div { display: grid; grid-template-columns: 52px 1fr; align-items: start; }
+  .pair .specs dt { padding-top: 0.55em; }
+}
 .project-small .shot { margin-top: 28px; }
+.project-small .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
 .project-small > p { margin-top: 20px; color: var(--soft); }
 
 .specs { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
@@ -285,7 +301,7 @@ main { position: relative; z-index: 1; padding-bottom: 18vh; }
 /* ---------- About (dawn) ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .about-text p { margin-top: 18px; max-width: 58ch; color: var(--soft); }
-.about-text p:first-of-type { margin-top: 24px; color: var(--ink); font-size: 1.15rem; }
+.about-text p:first-of-type { margin-top: 24px; }
 .about-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
 .photo { margin: 0; }
 .photo img, .basket-canvas { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
@@ -296,7 +312,7 @@ main { position: relative; z-index: 1; padding-bottom: 18vh; }
 
 /* ---------- Contact (noon) ---------- */
 .contact .contact h2 { font-size: clamp(3rem, 7.4vw, 6rem); line-height: 0.88; }
-.contact-lede { margin-top: 20px; max-width: 52ch; font-size: 1.15rem; color: var(--soft); }
+.contact-lede { margin-top: 20px; max-width: 52ch; color: var(--soft); }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 32px; }
 .email {
   font: 800 clamp(1.6rem, 4vw, 2.6rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.01em;
