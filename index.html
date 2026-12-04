@@ -4,451 +4,341 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anaan Andrews · Full stack developer</title>
-    <meta name="description" content="Anaan Andrews is a full stack developer in Welland, Ontario with 4+ years building production web apps in Vue, Nuxt, TypeScript, ASP.NET Core and SQL." />
-    <meta name="theme-color" content="#0b111a" />
+    <meta name="description" content="Anaan Andrews is a full stack developer in Welland, Ontario with 4+ years designing and building production web apps in Vue, Nuxt, TypeScript, ASP.NET Core and SQL." />
+    <meta name="theme-color" content="#1b1a3a" />
+    <link rel="preload" href="/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <a class="skip" href="#work">Skip to the work</a>
 
-    <header class="night">
-      <nav class="topbar" aria-label="Main">
-        <a class="wordmark" href="#top"><span class="lamp" aria-hidden="true"></span>Anaan Andrews</a>
-        <ul class="topbar-links">
-          <li><a href="#glance">At a glance</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a class="btn btn-small" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Resume</a>
-      </nav>
+    <!-- The scene: fixed behind the page. lighthouse.js moves the time of day with the scroll. -->
+    <div class="scene" aria-hidden="true">
+      <div class="sky"></div>
+      <svg class="stars" preserveAspectRatio="none" viewBox="0 0 1000 600"></svg>
+      <div class="moon"></div>
+      <div class="sun"></div>
+      <div class="sea">
+        <span class="swell s1"></span><span class="swell s2"></span><span class="swell s3"></span>
+        <div class="glint"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <svg class="headland" viewBox="0 0 640 720" preserveAspectRatio="xMaxYMax meet">
+        <defs>
+          <linearGradient id="beam-fade" gradientUnits="userSpaceOnUse" x1="470" y1="0" x2="-420" y2="0">
+            <stop offset="0" stop-opacity="0.95" />
+            <stop offset="0.45" stop-opacity="0.4" />
+            <stop offset="1" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- the beam: lighthouse.js turns it with anime.js -->
+        <g class="beam-wrap"><g class="beam"><path d="M470 97 L-1300 -40 L-1300 250 L470 109 Z" fill="url(#beam-fade)" /></g></g>
+        <!-- rocks in the water -->
+        <path class="rock-d" d="M60 720 L84 688 L112 694 L130 720 Z" />
+        <path class="rock" d="M100 720 L118 700 L140 706 L150 720 Z" />
+        <!-- the cliff, cut in facets -->
+        <path class="rock" d="M150 720 L178 612 L222 560 L256 470 L304 404 L348 372 L640 360 L640 720 Z" />
+        <path class="rock-d" d="M150 720 L178 612 L222 560 L272 602 L246 720 Z" />
+        <path class="rock-d" d="M256 470 L304 404 L332 420 L366 524 L302 522 Z" />
+        <path class="rock-l" d="M366 524 L476 472 L566 522 L528 642 L404 664 Z" />
+        <path class="rock-l" d="M332 420 L420 396 L476 472 L366 524 Z" />
+        <path class="rock-d" d="M566 522 L640 470 L640 720 L520 720 L528 642 Z" />
+        <path class="grass" d="M304 404 L348 372 L640 360 L640 384 L566 392 L476 386 L392 400 L334 422 Z" />
+        <!-- keeper's cottage -->
+        <rect class="house" x="526" y="332" width="68" height="36" />
+        <path class="roof" d="M516 334 L560 304 L604 334 Z" />
+        <rect class="pane" x="540" y="342" width="13" height="12" />
+        <rect class="pane" x="568" y="342" width="13" height="12" />
+        <!-- the tower -->
+        <path class="tower" d="M434 368 L445 130 L495 130 L506 368 Z" />
+        <path class="band" d="M435.8 330 L437.6 290 L502.4 290 L504.2 330 Z M439.5 250 L441.3 210 L498.7 210 L500.5 250 Z M443.2 170 L445 130 L495 130 L496.8 170 Z" />
+        <rect class="door" x="462" y="340" width="16" height="28" />
+        <rect class="pane" x="465" y="264" width="10" height="16" />
+        <rect class="deck" x="436" y="122" width="68" height="8" />
+        <path class="rail" d="M438 122 V106 H502 V122 M454 122 V106 M470 122 V106 M486 122 V106" />
+        <rect class="lantern" x="450" y="84" width="40" height="38" />
+        <path class="mullion" d="M463 84 V122 M477 84 V122" />
+        <path class="roof" d="M444 86 L470 58 L496 86 Z" />
+        <circle class="roof" cx="470" cy="54" r="4" />
+        <circle class="flare" cx="470" cy="103" r="22" />
+      </svg>
+    </div>
 
-      <!-- The range: five glasshouse bays, one per project -->
-      <figure class="range" id="top" aria-labelledby="range-caption">
-        <div class="range-board">
-          <svg class="range-art" viewBox="0 0 1200 340" aria-hidden="true">
-            <defs>
-              <linearGradient id="hps" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffd98f" />
-                <stop offset="0.45" stop-color="#ffac45" />
-                <stop offset="1" stop-color="#d4702a" />
-              </linearGradient>
-              <linearGradient id="led" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ff9fd6" />
-                <stop offset="0.45" stop-color="#e2569f" />
-                <stop offset="1" stop-color="#a02f82" />
-              </linearGradient>
-              <linearGradient id="warmup" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8f86c9" />
-                <stop offset="1" stop-color="#3d3a6b" />
-              </linearGradient>
-              <radialGradient id="skyglow" cx="0.5" cy="0.7" r="0.6">
-                <stop offset="0" stop-color="#ffab4a" stop-opacity="0.34" />
-                <stop offset="1" stop-color="#ffab4a" stop-opacity="0" />
-              </radialGradient>
-              <pattern id="panes" patternUnits="userSpaceOnUse" x="40" y="0" width="28" height="340">
-                <rect x="0" y="0" width="1.4" height="340" />
-              </pattern>
-              <pattern id="plants" patternUnits="userSpaceOnUse" x="40" y="270" width="18" height="30">
-                <path d="M0 30 C 2 18, 7 11, 9 11 C 11 11, 16 18, 18 30 Z" />
-              </pattern>
-              <pattern id="lamps" patternUnits="userSpaceOnUse" x="40" y="126" width="56" height="10">
-                <circle cx="28" cy="5" r="2.4" />
-              </pattern>
-              <clipPath id="range-clip">
-                <path d="M40 120 L96 78 L152 120 L208 78 L264 120 L320 78 L376 120 L432 78 L488 120 L544 78 L600 120 L656 78 L712 120 L768 78 L824 120 L880 78 L936 120 L992 78 L1048 120 L1104 78 L1160 120 L1160 300 L40 300 Z" />
-              </clipPath>
-            </defs>
+    <nav class="topbar" aria-label="Main">
+      <a class="wordmark" href="#top">Anaan Andrews</a>
+      <ul class="topbar-links">
+        <li><a href="#glance">At a glance</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="clock" aria-hidden="true"><span class="clock-time">7:52</span> <span class="clock-ampm">pm</span></p>
+      <a class="btn btn-small" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Resume</a>
+    </nav>
 
-            <ellipse class="skyglow" cx="600" cy="120" rx="660" ry="150" fill="url(#skyglow)" />
-
-            <g class="bay" data-bay="1">
-              <path class="bay-glass" d="M40 120 L96 78 L152 120 L208 78 L264 120 L264 300 L40 300 Z" />
-              <path class="bay-warm" d="M40 120 L96 78 L152 120 L208 78 L264 120 L264 300 L40 300 Z" fill="url(#warmup)" />
-              <path class="bay-glow" d="M40 120 L96 78 L152 120 L208 78 L264 120 L264 300 L40 300 Z" fill="url(#hps)" />
-              <rect class="bay-lamps" x="40" y="126" width="224" height="10" fill="url(#lamps)" />
-            </g>
-            <g class="bay bay-led" data-bay="2">
-              <path class="bay-glass" d="M264 120 L320 78 L376 120 L432 78 L488 120 L488 300 L264 300 Z" />
-              <path class="bay-warm" d="M264 120 L320 78 L376 120 L432 78 L488 120 L488 300 L264 300 Z" fill="url(#warmup)" />
-              <path class="bay-glow" d="M264 120 L320 78 L376 120 L432 78 L488 120 L488 300 L264 300 Z" fill="url(#led)" />
-              <rect class="bay-lamps" x="264" y="126" width="224" height="10" fill="url(#lamps)" />
-            </g>
-            <g class="bay" data-bay="3">
-              <path class="bay-glass" d="M488 120 L544 78 L600 120 L656 78 L712 120 L712 300 L488 300 Z" />
-              <path class="bay-warm" d="M488 120 L544 78 L600 120 L656 78 L712 120 L712 300 L488 300 Z" fill="url(#warmup)" />
-              <path class="bay-glow" d="M488 120 L544 78 L600 120 L656 78 L712 120 L712 300 L488 300 Z" fill="url(#hps)" />
-              <rect class="bay-lamps" x="488" y="126" width="224" height="10" fill="url(#lamps)" />
-            </g>
-            <g class="bay" data-bay="4">
-              <path class="bay-glass" d="M712 120 L768 78 L824 120 L880 78 L936 120 L936 300 L712 300 Z" />
-              <path class="bay-warm" d="M712 120 L768 78 L824 120 L880 78 L936 120 L936 300 L712 300 Z" fill="url(#warmup)" />
-              <path class="bay-glow" d="M712 120 L768 78 L824 120 L880 78 L936 120 L936 300 L712 300 Z" fill="url(#hps)" />
-              <rect class="bay-lamps" x="712" y="126" width="224" height="10" fill="url(#lamps)" />
-            </g>
-            <g class="bay" data-bay="5">
-              <path class="bay-glass" d="M936 120 L992 78 L1048 120 L1104 78 L1160 120 L1160 300 L936 300 Z" />
-              <path class="bay-warm" d="M936 120 L992 78 L1048 120 L1104 78 L1160 120 L1160 300 L936 300 Z" fill="url(#warmup)" />
-              <path class="bay-glow" d="M936 120 L992 78 L1048 120 L1104 78 L1160 120 L1160 300 L936 300 Z" fill="url(#hps)" />
-              <rect class="bay-lamps" x="936" y="126" width="224" height="10" fill="url(#lamps)" />
-            </g>
-
-            <!-- glazing bars, posts, benches of plants, ground -->
-            <g clip-path="url(#range-clip)">
-              <rect class="panes" x="40" y="70" width="1120" height="232" fill="url(#panes)" />
-              <path class="rails" d="M40 178 H1160 M40 240 H1160" />
-              <rect class="plants" x="40" y="270" width="1120" height="30" fill="url(#plants)" />
-            </g>
-            <path class="posts" d="M40 120 V300 M264 120 V300 M488 120 V300 M712 120 V300 M936 120 V300 M1160 120 V300" />
-            <path class="roofline" d="M40 120 L96 78 L152 120 L208 78 L264 120 L320 78 L376 120 L432 78 L488 120 L544 78 L600 120 L656 78 L712 120 L768 78 L824 120 L880 78 L936 120 L992 78 L1048 120 L1104 78 L1160 120" />
-            <rect class="ground" x="0" y="300" width="1200" height="40" />
-          </svg>
-
-          <ol class="bay-links">
-            <li><a class="bay-link" href="#bay-1" data-bay="1" style="--i: 0"><span class="bay-no">1</span><span class="bay-name">Rosa Flora</span></a></li>
-            <li><a class="bay-link" href="#bay-2" data-bay="2" style="--i: 1"><span class="bay-no">2</span><span class="bay-name">Internal tools</span></a></li>
-            <li><a class="bay-link" href="#bay-3" data-bay="3" style="--i: 2"><span class="bay-no">3</span><span class="bay-name">Wrestling club</span></a></li>
-            <li><a class="bay-link" href="#bay-4" data-bay="4" style="--i: 3"><span class="bay-no">4</span><span class="bay-name">Grow Centre</span></a></li>
-            <li><a class="bay-link" href="#bay-5" data-bay="5" style="--i: 4"><span class="bay-no">5</span><span class="bay-name">First portfolio</span></a></li>
-          </ol>
-        </div>
-        <figcaption id="range-caption" class="visually-hidden">Five greenhouse bays, one per project: Rosa Flora, its internal tools, Hamilton Wrestling Club, Grow Community Centre and my first portfolio.</figcaption>
-      </figure>
-
-      <div class="intro wrap">
-        <h1>Anaan<br />Andrews</h1>
-        <div class="intro-side">
-          <p class="role">Full stack developer <span class="sep">·</span> Welland, Ontario</p>
-          <p class="lede">
-            4+ years building production web apps with Vue, Nuxt, TypeScript, ASP.NET Core and SQL.
-            At Rosa Flora, one of Canada's largest cut-flower growers, I built the public site, the
-            wholesale store and the tools staff use every day.
-          </p>
-          <p class="status"><span class="lamp lamp-on" aria-hidden="true"></span>Open to full-time full stack and IT development roles</p>
-          <div class="actions">
-            <a class="btn" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Download resume</a>
-            <a class="btn btn-ghost" href="mailto:AnaanAndrews@gmail.com">Email me</a>
-          </div>
+    <header id="top" class="hero">
+      <div class="hero-text">
+        <h1>Anaan Andrews</h1>
+        <p class="role">Full stack developer <span class="sep">·</span> Welland, Ontario</p>
+        <p class="lede">
+          4+ years designing and building production web apps with Vue, Nuxt, TypeScript,
+          ASP.NET Core and SQL. At Rosa Flora, one of Canada's largest cut-flower growers, I built
+          the public site, the wholesale store and the tools staff use every day.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Download resume</a>
+          <a class="btn btn-ghost" href="mailto:AnaanAndrews@gmail.com">Email me</a>
         </div>
       </div>
+      <p class="scroll-hint">Scroll, and the night goes by</p>
     </header>
 
     <main>
       <!-- The whole résumé in one scan -->
-      <section id="glance" class="glance">
-        <div class="wrap">
-          <h2>At a glance</h2>
-          <p class="section-lede">Five bays, one table. Each has more below.</p>
-          <div class="table-wrap">
-            <table class="manifest">
-              <thead>
-                <tr><th scope="col">Bay</th><th scope="col">Project</th><th scope="col">Role</th><th scope="col">When</th><th scope="col">Stack</th><th scope="col">Result</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-label="Bay"><a class="bay-chip" href="#bay-1">1</a></td>
-                  <th scope="row" data-label="Project">Rosa Flora: site &amp; store</th>
-                  <td data-label="Role">Full stack developer</td>
-                  <td data-label="When" class="num">2022–2026</td>
-                  <td data-label="Stack">Vue, ASP.NET Core, C#, SQL</td>
-                  <td data-label="Result">Site 40% faster; search impressions 10x</td>
-                </tr>
-                <tr>
-                  <td data-label="Bay"><a class="bay-chip bay-chip-led" href="#bay-2">2</a></td>
-                  <th scope="row" data-label="Project">Rosa Flora: internal tools</th>
-                  <td data-label="Role">Full stack developer</td>
-                  <td data-label="When" class="num">2023–2026</td>
-                  <td data-label="Stack">ASP.NET Core, SQL, SSRS, Samsara</td>
-                  <td data-label="Result">100+ SQL reports; manual reporting automated</td>
-                </tr>
-                <tr>
-                  <td data-label="Bay"><a class="bay-chip" href="#bay-3">3</a></td>
-                  <th scope="row" data-label="Project">Hamilton Wrestling Club</th>
-                  <td data-label="Role">Freelance design &amp; build</td>
-                  <td data-label="When" class="num">2026</td>
-                  <td data-label="Stack">Nuxt, Vue, TypeScript, Supabase, AWS</td>
-                  <td data-label="Result">Live site; ~20 revisions with the club's board</td>
-                </tr>
-                <tr>
-                  <td data-label="Bay"><a class="bay-chip" href="#bay-4">4</a></td>
-                  <th scope="row" data-label="Project">Grow Community Centre</th>
-                  <td data-label="Role">Team of five, Niagara College</td>
-                  <td data-label="When" class="num">College</td>
-                  <td data-label="Stack">ASP.NET Core, C#, SQLite, Google Maps</td>
-                  <td data-label="Result">Address autocomplete and member map report</td>
-                </tr>
-                <tr>
-                  <td data-label="Bay"><a class="bay-chip" href="#bay-5">5</a></td>
-                  <th scope="row" data-label="Project">My first portfolio</th>
-                  <td data-label="Role">Personal</td>
-                  <td data-label="When" class="num">College</td>
-                  <td data-label="Stack">React, three.js, Blender, Sass</td>
-                  <td data-label="Result">3D models I made in Blender, in the browser</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="table-foot">Diploma: Computer Programming &amp; Analysis, Niagara College, 2023</p>
-          </div>
+      <section id="glance" class="panel dusk">
+        <h2>At a glance</h2>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col">Role</th><th scope="col">When</th><th scope="col">Stack</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-label="Project"><a href="#p1">Rosa Flora: site &amp; store</a></th>
+                <td data-label="Role">Full stack developer</td>
+                <td data-label="When" class="num">2022–2026</td>
+                <td data-label="Stack">Vue, ASP.NET Core, C#, SQL</td>
+                <td data-label="Result">Site 40% faster; search impressions 10x</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Project"><a href="#p2">Rosa Flora: internal tools</a></th>
+                <td data-label="Role">Full stack developer</td>
+                <td data-label="When" class="num">2023–2026</td>
+                <td data-label="Stack">ASP.NET Core, SQL, SSRS, Samsara</td>
+                <td data-label="Result">100+ SQL reports; manual reporting automated</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Project"><a href="#p3">Hamilton Wrestling Club</a></th>
+                <td data-label="Role">Freelance design &amp; build</td>
+                <td data-label="When" class="num">2026</td>
+                <td data-label="Stack">Nuxt, Vue, TypeScript, Supabase, AWS</td>
+                <td data-label="Result">Live site; ~20 revisions with the club's board</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Project"><a href="#p4">Grow Community Centre</a></th>
+                <td data-label="Role">Team of five, Niagara College</td>
+                <td data-label="When" class="num">College</td>
+                <td data-label="Stack">ASP.NET Core, C#, SQLite, Google Maps</td>
+                <td data-label="Result">Address autocomplete and member map report</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Project"><a href="#p5">My first portfolio</a></th>
+                <td data-label="Role">Personal</td>
+                <td data-label="When" class="num">College</td>
+                <td data-label="Stack">React, three.js, Blender, Sass</td>
+                <td data-label="Result">3D models I made in Blender, in the browser</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+        <p class="table-foot">Diploma: Computer Programming &amp; Analysis, Niagara College, 2023</p>
       </section>
 
-      <!-- The bays -->
+      <!-- The work -->
       <section id="work" class="work" aria-labelledby="work-title">
-        <div class="wrap">
-          <h2 id="work-title">The work</h2>
-
-          <!-- Bay 1 -->
-          <article id="bay-1" class="bay-room">
-            <header class="bay-head">
-              <span class="bay-plate" aria-label="Bay 1">1</span>
-              <div>
-                <h3>Rosa Flora</h3>
-                <p class="bay-meta">Full stack developer <span class="sep">·</span> 2022–2026</p>
-              </div>
-            </header>
-            <div class="bay-grid">
-              <a class="pane-frame" href="https://rosaflora.com" target="_blank" rel="noopener noreferrer">
-                <img src="/work/rosaflora.jpg" width="1058" height="440" loading="lazy" alt="Rosa Flora home page: 'Pride in Every Petal' over a greenhouse of flowers" />
-              </a>
-              <div class="bay-text">
-                <p>
-                  In-house developer for one of Canada's largest cut-flower growers. I worked directly
-                  with the sales, operations and production teams, from the database to deployment.
-                </p>
-                <ul class="points">
-                  <li><strong>Website redesign.</strong> Rebuilt rosaflora.com in Vue, ASP.NET Core and SQL: 40% faster, mobile-first, with a filterable flower gallery and blog.</li>
-                  <li><strong>Wholesale store.</strong> Ship dates, specials, cart hold, order and invoice history, and multi-user accounts.</li>
-                  <li><strong>Retailer accounts.</strong> Wholesale customers onboard their own retailers, with bulk import, per-retailer markup, ordering approval and shopping on a retailer's behalf.</li>
-                  <li><strong>SEO.</strong> Search impressions up 10x, new-user click rate up 30% and session length up 15%.</li>
-                </ul>
-              </div>
-            </div>
-            <dl class="controls">
-              <div><dt>Visit</dt><dd><a href="https://rosaflora.com" target="_blank" rel="noopener noreferrer">rosaflora.com<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a></dd></div>
-              <div class="controls-stack"><dt>Stack</dt><dd><ul class="tags"><li>Vue</li><li>ASP.NET Core</li><li>C#</li><li>SQL</li><li>SEO</li></ul></dd></div>
-            </dl>
-          </article>
-
-          <!-- Bay 2: grow lights, four benches -->
-          <article id="bay-2" class="bay-room bay-room-led">
-            <header class="bay-head">
-              <span class="bay-plate" aria-label="Bay 2">2</span>
-              <div>
-                <h3>Behind the login</h3>
-                <p class="bay-meta">Rosa Flora internal tools <span class="sep">·</span> 2023–2026</p>
-              </div>
-            </header>
-            <p class="bay-intro">These aren't public, so here's what's growing on each bench.</p>
-            <ul class="benches">
-              <li><span class="bench-key">A</span><h4>Accounting</h4><p>Payment management and automated customer emails.</p></li>
-              <li><span class="bench-key">B</span><h4>Logistics</h4><p>Samsara fleet integration with routing reports and tools that improved route efficiency and cut shipping costs.</p></li>
-              <li><span class="bench-key">C</span><h4>Production planning</h4><p>Custom planning and optimization tools for the growing operation.</p></li>
-              <li><span class="bench-key">D</span><h4>Reporting</h4><p>100+ SQL reports that automated the business's manual reporting.</p></li>
-            </ul>
-            <dl class="controls">
-              <div class="controls-stack"><dt>Stack</dt><dd><ul class="tags"><li>ASP.NET Core</li><li>C#</li><li>SQL</li><li>Stored procedures</li><li>SSRS</li><li>Power BI</li></ul></dd></div>
-            </dl>
-          </article>
-
-          <!-- Bay 3 -->
-          <article id="bay-3" class="bay-room">
-            <header class="bay-head">
-              <span class="bay-plate" aria-label="Bay 3">3</span>
-              <div>
-                <h3>Hamilton Wrestling Club</h3>
-                <p class="bay-meta">Freelance design &amp; build <span class="sep">·</span> 2026</p>
-              </div>
-            </header>
-            <div class="bay-grid">
-              <a class="pane-frame" href="https://www.hamiltonwrestlingclub.com/" target="_blank" rel="noopener noreferrer">
-                <img src="/work/hwc.jpg" width="1055" height="505" loading="lazy" alt="Hamilton Wrestling Club home page: 'Envision yourself as the champion' beside a photo of a wrestler and coach" />
-              </a>
-              <div class="bay-text">
-                <p>
-                  A new website for a not-for-profit wrestling club founded in 1967, and its youth
-                  program the Jr. Marauders. I designed and built it with the club's board.
-                </p>
-                <ul class="points">
-                  <li><strong>Registration and contact.</strong> Adult and youth sign-up with guardian, emergency-contact and consent fields, plus contact forms routed by program.</li>
-                  <li><strong>Calendar and admin.</strong> A three-program practice calendar with multi-select filters, and an admin login so volunteers update content themselves.</li>
-                  <li><strong>Client delivery.</strong> About 20 revisions from the club's change list, including a 60-year history timeline, team pages and a donation page.</li>
-                </ul>
-              </div>
-            </div>
-            <dl class="controls">
-              <div><dt>Visit</dt><dd><a href="https://www.hamiltonwrestlingclub.com/" target="_blank" rel="noopener noreferrer">hamiltonwrestlingclub.com<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a></dd></div>
-              <div class="controls-stack"><dt>Stack</dt><dd><ul class="tags"><li>Nuxt</li><li>Vue</li><li>TypeScript</li><li>Supabase</li><li>AWS Amplify</li></ul></dd></div>
-            </dl>
-          </article>
-
-          <!-- Bays 4 and 5: smaller houses, side by side -->
-          <div class="small-bays">
-            <article id="bay-4" class="bay-room">
-              <header class="bay-head">
-                <span class="bay-plate" aria-label="Bay 4">4</span>
-                <div>
-                  <h3>Grow Community Centre</h3>
-                  <p class="bay-meta">Niagara College <span class="sep">·</span> team of five</p>
-                </div>
-              </header>
-              <a class="pane-frame" href="https://github.com/samarthharjai/PinewoodGrow/tree/PreSamarth2" target="_blank" rel="noopener noreferrer">
-                <img src="/work/grow.jpg" width="1110" height="815" loading="lazy" alt="Grow map report: member pins around the centre and a popup for a nearby grocery store" />
-              </a>
+        <article id="p1" class="panel night project">
+          <h2 id="work-title" class="work-title">The work</h2>
+          <header class="project-head">
+            <h3>Rosa Flora</h3>
+            <p class="meta">Full stack developer <span class="sep">·</span> 2022–2026</p>
+          </header>
+          <div class="project-grid">
+            <figure class="shot"><img src="/work/rosaflora.jpg" width="1058" height="440" loading="lazy" alt="Rosa Flora home page: 'Pride in Every Petal' over a greenhouse of flowers" /></figure>
+            <div class="project-text">
+              <p class="result">40% faster. 10x search impressions.</p>
               <p>
-                A member and point-of-sale system for a community food centre, replacing pen-and-paper
-                records. My part: Google Maps address autocomplete and the member map report, which shows
-                where members live and the grocery stores they rely on.
+                In-house developer for one of Canada's largest cut-flower growers. I worked directly
+                with the sales, operations and production teams, from the database to deployment.
               </p>
-              <dl class="controls">
-                <div><dt>Code</dt><dd><a href="https://github.com/samarthharjai/PinewoodGrow/tree/PreSamarth2" target="_blank" rel="noopener noreferrer">GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a></dd></div>
-                <div class="controls-stack"><dt>Stack</dt><dd><ul class="tags"><li>ASP.NET Core</li><li>C#</li><li>SQLite</li><li>Google Maps</li></ul></dd></div>
-              </dl>
-            </article>
-
-            <article id="bay-5" class="bay-room">
-              <header class="bay-head">
-                <span class="bay-plate" aria-label="Bay 5">5</span>
-                <div>
-                  <h3>My first portfolio</h3>
-                  <p class="bay-meta">Personal <span class="sep">·</span> React &amp; three.js</p>
-                </div>
-              </header>
-              <a class="pane-frame" href="https://github.com/AnaanAndrews/Portfolio" target="_blank" rel="noopener noreferrer">
-                <img src="/work/portfolio-v1.jpg" width="1055" height="536" loading="lazy" alt="My first portfolio: 'Hi, I'm Anaan. I design & build websites' beside a 3D soda can" />
-              </a>
-              <p>
-                A scrolling 3D portfolio with models I designed and textured in Blender. I wanted everything
-                to be big. The hard parts were keeping the page and the 3D canvas scrolling together, and
-                lighting the models.
-              </p>
-              <dl class="controls">
-                <div><dt>Code</dt><dd><a href="https://github.com/AnaanAndrews/Portfolio" target="_blank" rel="noopener noreferrer">GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a></dd></div>
-                <div class="controls-stack"><dt>Stack</dt><dd><ul class="tags"><li>React</li><li>three.js</li><li>Blender</li><li>Sass</li></ul></dd></div>
-              </dl>
-            </article>
+              <ul class="points">
+                <li><strong>Website redesign.</strong> Rebuilt rosaflora.com in Vue, ASP.NET Core and SQL: 40% faster, mobile-first, with a filterable flower gallery and blog.</li>
+                <li><strong>Wholesale store.</strong> Ship dates, specials, cart hold, order and invoice history, and multi-user accounts.</li>
+                <li><strong>Retailer accounts.</strong> Wholesale customers onboard their own retailers, with bulk import, per-retailer markup, ordering approval and shopping on a retailer's behalf.</li>
+                <li><strong>SEO.</strong> Search impressions up 10x, new-user click rate up 30% and session length up 15%.</li>
+              </ul>
+            </div>
           </div>
+          <dl class="specs">
+            <div><dt>Visit</dt><dd><a href="https://rosaflora.com" target="_blank" rel="noopener noreferrer">rosaflora.com<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a></dd></div>
+            <div class="specs-stack"><dt>Stack</dt><dd><ul class="tags"><li>Vue</li><li>ASP.NET Core</li><li>C#</li><li>SQL</li><li>SEO</li></ul></dd></div>
+          </dl>
+        </article>
+
+        <article id="p2" class="panel night project">
+          <header class="project-head">
+            <h3>Behind the login</h3>
+            <p class="meta">Rosa Flora internal tools <span class="sep">·</span> 2023–2026</p>
+          </header>
+          <p class="result">100+ SQL reports. Manual reporting, automated.</p>
+          <p class="project-intro">These tools run the business day to day and aren't public, so here's what they do.</p>
+          <ul class="tools">
+            <li><h4>Accounting</h4><p>Payment management and automated customer emails.</p></li>
+            <li><h4>Logistics</h4><p>Samsara fleet integration with routing reports and tools that improved route efficiency and cut shipping costs.</p></li>
+            <li><h4>Production planning</h4><p>Custom planning and optimization tools for the growing operation.</p></li>
+            <li><h4>Reporting</h4><p>100+ SQL reports that automated the business's manual reporting.</p></li>
+          </ul>
+          <dl class="specs">
+            <div class="specs-stack"><dt>Stack</dt><dd><ul class="tags"><li>ASP.NET Core</li><li>C#</li><li>SQL</li><li>Stored procedures</li><li>SSRS</li><li>Power BI</li></ul></dd></div>
+          </dl>
+        </article>
+
+        <article id="p3" class="panel night project">
+          <header class="project-head">
+            <h3>Hamilton Wrestling Club</h3>
+            <p class="meta">Freelance design &amp; build <span class="sep">·</span> 2026</p>
+          </header>
+          <div class="project-grid">
+            <figure class="shot"><img src="/work/hwc.jpg" width="1055" height="505" loading="lazy" alt="Hamilton Wrestling Club home page: 'Envision yourself as the champion' beside a photo of a wrestler and coach" /></figure>
+            <div class="project-text">
+              <p class="result">About 20 revisions with the club's board. All shipped.</p>
+              <p>
+                A new website for a not-for-profit wrestling club founded in 1967, and its youth
+                program the Jr. Marauders. I designed and built it with the club's board.
+              </p>
+              <ul class="points">
+                <li><strong>Registration and contact.</strong> Adult and youth sign-up with guardian, emergency-contact and consent fields, plus contact forms routed by program.</li>
+                <li><strong>Calendar and admin.</strong> A three-program practice calendar with multi-select filters, and an admin login so volunteers update content themselves.</li>
+                <li><strong>Client delivery.</strong> About 20 revisions from the club's change list, including a 60-year history timeline, team pages and a donation page.</li>
+              </ul>
+            </div>
+          </div>
+          <dl class="specs">
+            <div><dt>Visit</dt><dd><a href="https://www.hamiltonwrestlingclub.com/" target="_blank" rel="noopener noreferrer">hamiltonwrestlingclub.com<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a></dd></div>
+            <div class="specs-stack"><dt>Stack</dt><dd><ul class="tags"><li>Nuxt</li><li>Vue</li><li>TypeScript</li><li>Supabase</li><li>AWS Amplify</li></ul></dd></div>
+          </dl>
+        </article>
+
+        <div class="pair">
+          <article id="p4" class="panel night project project-small">
+            <header class="project-head">
+              <h3>Grow Community Centre</h3>
+              <p class="meta">Niagara College <span class="sep">·</span> team of five</p>
+            </header>
+            <figure class="shot"><img src="/work/grow.jpg" width="1110" height="815" loading="lazy" alt="Grow map report: member pins around the centre and a popup for a nearby grocery store" /></figure>
+            <p>
+              A member and point-of-sale system for a community food centre, replacing pen-and-paper
+              records. My part: Google Maps address autocomplete and the member map report, which shows
+              where members live and the grocery stores they rely on.
+            </p>
+            <dl class="specs">
+              <div><dt>Code</dt><dd><a href="https://github.com/samarthharjai/PinewoodGrow/tree/PreSamarth2" target="_blank" rel="noopener noreferrer">GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a></dd></div>
+              <div class="specs-stack"><dt>Stack</dt><dd><ul class="tags"><li>ASP.NET Core</li><li>C#</li><li>SQLite</li><li>Google Maps</li></ul></dd></div>
+            </dl>
+          </article>
+
+          <article id="p5" class="panel night project project-small">
+            <header class="project-head">
+              <h3>My first portfolio</h3>
+              <p class="meta">Personal <span class="sep">·</span> React &amp; three.js</p>
+            </header>
+            <figure class="shot"><img src="/work/portfolio-v1.jpg" width="1055" height="536" loading="lazy" alt="My first portfolio: 'Hi, I'm Anaan. I design & build websites' beside a 3D soda can" /></figure>
+            <p>
+              A scrolling 3D portfolio with models I designed and textured in Blender. I wanted everything
+              to be big. The hard parts were keeping the page and the 3D canvas scrolling together, and
+              lighting the models.
+            </p>
+            <dl class="specs">
+              <div><dt>Code</dt><dd><a href="https://github.com/AnaanAndrews/Portfolio" target="_blank" rel="noopener noreferrer">GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" /></svg></a></dd></div>
+              <div class="specs-stack"><dt>Stack</dt><dd><ul class="tags"><li>React</li><li>three.js</li><li>Blender</li><li>Sass</li></ul></dd></div>
+            </dl>
+          </article>
         </div>
       </section>
 
-      <!-- Skills on plant tags, one bench per area -->
-      <section id="skills" class="skills">
-        <div class="wrap">
-          <h2>Skills, by bench</h2>
-          <p class="section-lede">Tagged the way a grower tags a bench: what's planted, and where.</p>
-
-          <div class="bench-rows">
-            <div class="bench-row">
-              <h3>Front end</h3>
-              <ul class="plant-tags"><li>Vue</li><li>Nuxt</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>Sass</li><li>Vuetify</li><li>Material UI</li><li>Bootstrap</li><li>three.js</li></ul>
-            </div>
-            <div class="bench-row">
-              <h3>Back end</h3>
-              <ul class="plant-tags"><li>ASP.NET Core</li><li>C#</li><li>Node.js</li><li>REST APIs</li><li>Supabase</li><li>Java</li></ul>
-            </div>
-            <div class="bench-row">
-              <h3>Data</h3>
-              <ul class="plant-tags"><li>SQL</li><li>Stored procedures</li><li>SQLite</li><li>SSRS</li><li>Power BI</li></ul>
-            </div>
-            <div class="bench-row">
-              <h3>Tools &amp; AI</h3>
-              <ul class="plant-tags"><li>Git &amp; GitHub</li><li>AWS</li><li>Netlify</li><li>Linux</li><li>LLM APIs</li><li>Prompt design</li><li>AI-assisted dev</li><li>Blender</li></ul>
-            </div>
+      <!-- Skills -->
+      <section id="skills" class="panel midnight skills">
+        <h2>Skills</h2>
+        <div class="skill-grid">
+          <div class="skill-col">
+            <h3>Front end</h3>
+            <ul class="tags tags-lg"><li>Vue</li><li>Nuxt</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>Sass</li><li>Vuetify</li><li>Material UI</li><li>Bootstrap</li><li>three.js</li></ul>
           </div>
-
-          <div class="practices">
-            <h3>How I work</h3>
-            <ul><li>Mobile-first design</li><li>WCAG accessibility</li><li>SEO</li><li>Unit testing</li><li>Documentation</li></ul>
+          <div class="skill-col">
+            <h3>Back end</h3>
+            <ul class="tags tags-lg"><li>ASP.NET Core</li><li>C#</li><li>Node.js</li><li>REST APIs</li><li>Supabase</li><li>Java</li></ul>
           </div>
+          <div class="skill-col">
+            <h3>Data</h3>
+            <ul class="tags tags-lg"><li>SQL</li><li>Stored procedures</li><li>SQLite</li><li>SSRS</li><li>Power BI</li></ul>
+          </div>
+          <div class="skill-col">
+            <h3>Tools &amp; AI</h3>
+            <ul class="tags tags-lg"><li>Git &amp; GitHub</li><li>AWS</li><li>Netlify</li><li>Linux</li><li>LLM APIs</li><li>Prompt design</li><li>AI-assisted dev</li><li>Blender</li></ul>
+          </div>
+        </div>
+        <div class="practices">
+          <h3>How I work</h3>
+          <ul class="tags"><li>Sketch first</li><li>Mobile-first design</li><li>WCAG accessibility</li><li>SEO</li><li>Unit testing</li><li>Documentation</li></ul>
         </div>
       </section>
 
       <!-- About -->
-      <section id="about" class="about">
-        <div class="wrap about-grid">
-          <div class="about-text">
-            <h2>After hours</h2>
-            <p>
-              I'm a full stack developer from Welland, Ontario. I studied Computer Programming and
-              Analysis at Niagara College, then spent four years as Rosa Flora's in-house developer,
-              building everything from the public website to the tools staff use every day.
-            </p>
-            <p>
-              For fun, I'm on a disc golf course. Am I good? No. But the outdoors are beautiful, and
-              there are plenty of fun faces to meet out on a course. That is, when I'm not knee-deep in
-              water looking for a disc, wondering where it all went wrong. I also bowl, about as well.
-            </p>
-            <p>
-              This site is hand-built with plain HTML, CSS and JavaScript. The basket is a model I made
-              in Blender, rendered with three.js. Drag it around.
-            </p>
-          </div>
-
-          <div class="about-pair">
-            <figure class="frame">
-              <svg class="cat" viewBox="0 0 140 90" aria-hidden="true">
-                <path class="cat-body" d="M18 78 C18 54 23 42 30 35 L33 10 L56 25 C63 23 77 23 84 25 L107 10 L110 35 C117 42 122 54 122 78" />
-                <circle class="cat-eye" cx="54" cy="50" r="3.6" /><circle class="cat-eye" cx="86" cy="50" r="3.6" />
-                <path class="cat-mouth" d="M63 58 Q66.5 62.5 70 58 Q73.5 62.5 77 58" />
-                <ellipse class="cat-blush" cx="44" cy="59" rx="5.5" ry="3" /><ellipse class="cat-blush" cx="96" cy="59" rx="5.5" ry="3" />
-                <ellipse class="cat-paw" cx="46" cy="80" rx="13" ry="8" /><ellipse class="cat-paw" cx="94" cy="80" rx="13" ry="8" />
-              </svg>
-              <img src="/work/disc-golf.jpg" width="960" height="1443" loading="lazy" alt="Anaan throwing a putt toward a disc golf basket, with the disc in mid-air" />
-              <figcaption>I missed that putt.</figcaption>
-            </figure>
-            <figure class="frame">
-              <div id="basket-canvas" class="basket-canvas" role="img" aria-label="3D disc golf basket I modelled in Blender. Drag to rotate."></div>
-              <figcaption>I made that one.</figcaption>
-            </figure>
-          </div>
+      <section id="about" class="panel dawn about">
+        <div class="about-text">
+          <h2>After hours</h2>
+          <p>
+            I'm a full stack developer from Welland, Ontario. I studied Computer Programming and
+            Analysis at Niagara College, then spent four years as Rosa Flora's in-house developer,
+            building everything from the public website to the tools staff use every day.
+          </p>
+          <p>
+            For fun, I'm on a disc golf course. Am I good? No. But the outdoors are beautiful, and
+            there are plenty of fun faces to meet out on a course. That is, when I'm not knee-deep in
+            water looking for a disc, wondering where it all went wrong. I also bowl, about as well.
+          </p>
+          <p>
+            This site is hand-built with plain HTML, CSS and JavaScript. The lighthouse beam turns with
+            anime.js, and the basket is a model I made in Blender, rendered with three.js. Drag it around.
+          </p>
         </div>
-      </section>
-
-      <!-- Contact: the light that's always on -->
-      <section id="contact" class="contact">
-        <div class="wrap contact-grid">
-          <div class="contact-main">
-            <p class="status"><span class="lamp lamp-on" aria-hidden="true"></span>Open to full-time full stack and IT development roles</p>
-            <h2>Hiring?<br />Let's talk.</h2>
-            <p class="section-lede">
-              If your team builds web apps or business systems, I'd love to hear from you.
-              Disc golf chat also welcome.
-            </p>
-            <div class="email-row">
-              <a class="email" href="mailto:AnaanAndrews@gmail.com">AnaanAndrews@gmail.com</a>
-              <button type="button" class="copy-btn" data-copy="AnaanAndrews@gmail.com"><span class="copy-label" aria-live="polite">Copy</span></button>
-            </div>
-            <div class="actions">
-              <a class="btn" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Download resume</a>
-              <a class="btn btn-ghost" href="https://www.linkedin.com/in/anaan-andrews-675798190/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a class="btn btn-ghost" href="https://github.com/AnaanAndrews" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-
-          <!-- Decorative: the email I'm hoping for -->
-          <figure class="mail" aria-hidden="true">
-            <div class="mail-bar">New message</div>
-            <div class="mail-field"><span>To</span>AnaanAndrews@gmail.com</div>
-            <div class="mail-field"><span>Subject</span><strong>You're hired</strong></div>
-            <div class="mail-body">
-              <p>Hi Anaan,</p>
-              <p>Loved the portfolio. When can you start?</p>
-              <p class="mail-sign">Your next team</p>
-            </div>
-            <div class="mail-foot"><span class="mail-send">Send</span></div>
+        <div class="about-pair">
+          <figure class="photo">
+            <img src="/work/disc-golf.jpg" width="960" height="1443" loading="lazy" alt="Anaan throwing a putt toward a disc golf basket, with the disc in mid-air" />
+            <figcaption>I missed that putt.</figcaption>
+          </figure>
+          <figure class="photo">
+            <div id="basket-canvas" class="basket-canvas" role="img" aria-label="3D disc golf basket I modelled in Blender. Drag to rotate."></div>
+            <figcaption>I made that one.</figcaption>
           </figure>
         </div>
       </section>
+
+      <!-- Contact -->
+      <section id="contact" class="panel noon contact">
+        <div class="contact-main">
+          <h2>Hiring? Let's talk.</h2>
+          <p class="contact-lede">
+            If your team builds web apps or business systems, I'd love to hear from you.
+            Disc golf chat also welcome.
+          </p>
+          <div class="email-row">
+            <a class="email" href="mailto:AnaanAndrews@gmail.com">AnaanAndrews@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="AnaanAndrews@gmail.com"><span class="copy-label" aria-live="polite">Copy</span></button>
+          </div>
+          <div class="actions">
+            <a class="btn" href="/resume.pdf" download="Anaan Andrews Resume 2027.pdf">Download resume</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/anaan-andrews-675798190/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/AnaanAndrews" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <footer class="footer">
+          <span>© 2026 Anaan Andrews <span class="sep">·</span> Welland, Ontario</span>
+          <a href="https://github.com/AnaanAndrews/Full-Stack-Portfolio" target="_blank" rel="noopener noreferrer">View this site's code</a>
+        </footer>
+      </section>
     </main>
 
-    <footer class="footer">
-      <div class="wrap footer-row">
-        <span>© 2026 Anaan Andrews <span class="sep">·</span> Welland, Ontario</span>
-        <a href="https://github.com/AnaanAndrews/Full-Stack-Portfolio" target="_blank" rel="noopener noreferrer">View this site's code</a>
-      </div>
-    </footer>
-
-    <script type="module" src="/range.js"></script>
+    <script type="module" src="/lighthouse.js"></script>
   </body>
 </html>

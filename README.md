@@ -10,28 +10,27 @@ Built from scratch with plain HTML, CSS and JavaScript, bundled with [Vite](http
 
 ## What's on the page
 
-The site is a greenhouse range at night: every project is a lit glasshouse bay, a nod to the cut-flower grower where I spent four years.
+A lighthouse on a small cliff, with the sun setting over the water. Scroll down and the night goes by: sunset at the top, midnight at the skills, dawn at the about section and noon at the end.
 
 | Section | What it shows |
 | --- | --- |
-| **The range** | Five greenhouse bays, one per project. They warm up one after another like sodium lamps; hover one to light it, click to go there |
+| **Hero** | My name and role over the sunset, with the lighthouse beam turning |
 | **At a glance** | The whole resume in one table: project, role, years, stack and result |
-| **The work** | A bay room per project: screenshot, what I built, and links |
-| **Skills, by bench** | Skills on plant tags, one bench per area |
+| **The work** | Each project with a screenshot, the result, what I built and links. Internal tools are described, since they aren't public |
+| **Skills** | Front end, back end, data, and tools & AI |
 | **After hours** | About me, a photo from the disc golf course and the 3D basket I modelled |
 | **Contact** | Email (with a copy button), resume, LinkedIn and GitHub |
 
 ## Details I'm proud of
 
-- **The range** (`range.js`): one SVG with gradient-lit glass, pattern glazing bars and plant silhouettes, with real links laid over each bay. The lamps warm up violet then amber, in order.
-- **Bay rooms**: the sawtooth roof is a CSS mask, and each room's light switches on as it scrolls into view.
+- **The beam** (`lighthouse.js`): anime.js turns it. Seen side-on, a turning beam is a wedge whose length is the cosine of its angle, so it sweeps, narrows and flares as it faces you, then swings away dimmer.
+- **Scroll as a clock**: each section is pinned to a time of day; colours between them blend in OKLab, and the clock in the top bar keeps time. Each panel is lit for the hour it sits in.
 - **3D basket** (`basket-scene.js`): three.js loads only when you scroll near it (dynamic `import()` + `IntersectionObserver`).
-- **Accessibility**: real headings, a real `<table>`, alt text, keyboard-reachable bay links, and every animation off for `prefers-reduced-motion`.
+- **Accessibility**: real headings, a real `<table>`, alt text, and a still beam for `prefers-reduced-motion`.
 
 ## Design
 
-See [DESIGN.md](DESIGN.md). Night ground, sodium amber for light and the main button, grow-light magenta only for the internal-tools bay. Archivo for type, Martian Mono for labels, Caveat for marker. Fonts are self-hosted in `public/fonts/`.
-
+See [DESIGN.md](DESIGN.md). Drafting paper and ink, graphite for pencil, blue-pencil notes, sticky-note yellow for results, and tomato only for the handle and main button. Archivo for type, Caveat for handwriting, Martian Mono for labels. Fonts are self-hosted in `public/fonts/`.
 ## Run it locally
 
 ```bash
@@ -55,7 +54,7 @@ npm run preview  # serve the build locally
 | --- | --- |
 | `index.html` | The page |
 | `public/styles.css` | All styles. The palette is at the top |
-| `range.js` | Range lamps and hover, bay rooms lighting up, copy-email button, lazy-loads the 3D basket |
+| `lighthouse.js` | Turns the beam (anime.js), sets the time of day from the scroll, copy-email button, lazy-loads the 3D basket |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design system |
 | `basket-scene.js` | three.js scene for the basket |
 | `public/basket.glb` | The basket model, exported from Blender |

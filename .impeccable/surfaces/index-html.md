@@ -1,25 +1,26 @@
 ---
-version: 1
-slug: "index-html"
-primary_target: "index.html"
-related_targets: []
+surface: index.html
+mode: experience
+seed: a1914871d258b7e0bf318afd029e9094
+direction: Sketch to Ship
 ---
 
-# Surface brief: portfolio home (index.html)
+# Surface brief: portfolio home
 
-Scope: the whole one-page portfolio. Mode: Experience (the work leads from the first viewport).
-Audience: engineering hiring managers skimming candidates. Action: download the resume or email Anaan. Proof: shipped Rosa Flora systems, HWC, Grow, real resume metrics. Constraints: scannable in under a minute; personality (marks, cat, disc golf, bowling, "You're hired" email) survives.
+THESIS: Anaan designs and builds. Every piece of work is shown twice: the pencil wireframe on graph paper and the shipped build, with a handle you drag to wipe from one to the other.
 
-## Direction contract
+OWN-WORLD:
+- Ground: warm drafting paper (#faf9f5); sketch areas sit on paper with a faint blue 16px graph grid.
+- Ink: near-black (#1c1c1c) for the build; graphite (#8d96a3) strokes for the sketch; blue pencil (#2b59ff) for hand annotations.
+- One warm accent, tomato (#ff5a36), reserved for the live thing: the wipe handle and the primary action.
+- Sticky-note yellow (#ffd84a) only for results notes stuck on the work.
+- Type: Archivo heavy for the build, Caveat for pencil notes, Martian Mono for spec labels.
+- The sketch is the same layout traced: hollow outline letters, scribbled lines in place of paragraphs, dashed buttons.
 
-THESIS: Each project is a lit bay in one long glasshouse range seen at night, the Niagara greenhouses where Anaan built Rosa Flora's systems; reaching a bay switches its lights on. It refuses the light-template dev portfolio and the code-editor hero.
+FIRST VIEWPORT: The hero is split by a vertical handle. Left of it, the hero as a pencil wireframe on graph paper (hollow 'ANAAN ANDREWS', scribbled lede, dashed button, blue notes). Right of it, the same hero built: heavy name, role, lede, open-to-work status and a tomato 'Download resume'. On load the handle slides from almost-all-sketch to the gutter.
 
-OWN-WORLD: Night blue-black ground, glass panes drawn as thin glazing bars, high-pressure-sodium amber as the lit colour and the primary action, LED grow-light magenta only for the internal-tools bay, frost white text. Sawtooth Venlo roofline. Archivo heavy for signage, Martian Mono for figures, Caveat for marker on white plant tags. Layout snaps to whole panes (a 24px module).
+SIGNATURE: the wipe. The hero and every project frame carry a drag handle (keyboard slider too) between wireframe and screenshot. Internal tools, which aren't public, are shown as sketches only.
 
-STORY: The visitor sees name, role and the lit range of five project bays at once, scans the at-a-glance table, walks the bays for depth (screenshot, what was built, a strict row of labelled controls), reads skills on plant tags by bench, meets Anaan after hours (photo, cat, 3D basket), and ends at the always-on light: resume, email, LinkedIn, GitHub.
+RAISED: strict label grid per project (name, role, years, stack, result); spreads with the seam as the gutter; doodles, cat and jokes live on the sketch side so the build stays professional.
 
-FIRST VIEWPORT: Full-bleed range across the top: sawtooth roofline, five glass bays labelled with project names, skyglow above. Below in the dark foreground: huge "Anaan Andrews" left; role, summary, the always-on "Open to work" lamp and an amber "Download resume" button right.
-
-FORM: Greenhouse Range at Night, position 6 on my ordered list (the roll's assignment, chosen by the user on re-roll 1). seed:1ad099d9fa3964d3. Signature interaction: bays warm up one after another on load like sodium lamps (dim violet to amber); hovering a bay brightens it and dims the rest; click walks to it. Motion grammar: lamps warming, once per bay; nothing else moves.
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+FINISH: the sketch must look drawn on purpose (consistent stroke, slight pencil wobble), and both sides must be readable; reduced motion keeps the handle still.
