@@ -12,14 +12,14 @@ Audience: engineering hiring managers skimming candidates. Action: download the 
 
 ## Direction contract
 
-THESIS: Anaan's work is a disc golf course he designed: each project is a hole with its own tee sign, and the page is played hole by hole. It refuses the dev-portfolio default (dark hero, code editor, card grid).
+THESIS: Each project is a lit bay in one long glasshouse range seen at night, the Niagara greenhouses where Anaan built Rosa Flora's systems; reaching a bay switches its lights on. It refuses the light-template dev portfolio and the code-editor hero.
 
-OWN-WORLD: Printed course signage. Deep course green sign panels on a pale aluminum ground, fairway greens on maps, basket-band yellow for hole tags and the primary action, disc orange only for the disc in flight, OB red dashed lines. Overpass (Highway Gothic lineage) for all signage, Overpass Mono for scorecard figures, Caveat for pencil marks on the scorecard. Rounded sign plates, top-down hole maps with tee pads, dotted flight lines, tree circles and baskets.
+OWN-WORLD: Night blue-black ground, glass panes drawn as thin glazing bars, high-pressure-sodium amber as the lit colour and the primary action, LED grow-light magenta only for the internal-tools bay, frost white text. Sawtooth Venlo roofline. Archivo heavy for signage, Martian Mono for figures, Caveat for marker on white plant tags. Layout snaps to whole panes (a 24px module).
 
-STORY: The visitor sees name, role and the course map of projects at once, scans the scorecard (project, role, years, stack, result), plays the holes for depth, checks the bag (skills), meets him at the clubhouse (about + 3D basket), and ends at the last basket: resume, email, LinkedIn.
+STORY: The visitor sees name, role and the lit range of five project bays at once, scans the at-a-glance table, walks the bays for depth (screenshot, what was built, a strict row of labelled controls), reads skills on plant tags by bench, meets Anaan after hours (photo, cat, 3D basket), and ends at the always-on light: resume, email, LinkedIn, GitHub.
 
-FIRST VIEWPORT: Left third: course-entrance sign with "Anaan Andrews", "Full stack developer", one-line summary, yellow "Download resume" and "Email me". Right two-thirds: the course map sign, a top-down map of five holes (project names on tee signs) that a visitor hovers to fly a disc down that fairway and clicks to jump to the hole.
+FIRST VIEWPORT: Full-bleed range across the top: sawtooth roofline, five glass bays labelled with project names, skyglow above. Below in the dark foreground: huge "Anaan Andrews" left; role, summary, the always-on "Open to work" lamp and an amber "Download resume" button right.
 
-FORM: Home Course, position 1 on my ordered list (IMPECCABLE'S PICK, chosen by the user). seed:1ad099d9fa3964d3. Signature interaction: hover a hole on the course map, its fairway draws and a disc flies tee to basket. Motion grammar: flight paths draw once as each hole sign enters view; nothing else moves.
+FORM: Greenhouse Range at Night, position 6 on my ordered list (the roll's assignment, chosen by the user on re-roll 1). seed:1ad099d9fa3964d3. Signature interaction: bays warm up one after another on load like sodium lamps (dim violet to amber); hovering a bay brightens it and dims the rest; click walks to it. Motion grammar: lamps warming, once per bay; nothing else moves.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

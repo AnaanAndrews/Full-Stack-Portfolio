@@ -10,27 +10,27 @@ Built from scratch with plain HTML, CSS and JavaScript, bundled with [Vite](http
 
 ## What's on the page
 
-The site is laid out like a disc golf course: every project is a hole.
+The site is a greenhouse range at night: every project is a lit glasshouse bay, a nod to the cut-flower grower where I spent four years.
 
 | Section | What it shows |
 | --- | --- |
-| **Entrance** | Who I am, plus a course map of my projects. Hover a hole and a disc flies down it; click to jump there |
-| **Scorecard** | The whole resume in one table: project, role, years, stack and result |
-| **The holes** | A tee sign per project, with a hole map whose flight line passes through what I built |
-| **What's in my bag** | Skills as discs: drivers (front end), midranges (back end), putters (data), utility (tools & AI) |
-| **Clubhouse** | About me, a photo from the course and the 3D basket I modelled |
+| **The range** | Five greenhouse bays, one per project. They warm up one after another like sodium lamps; hover one to light it, click to go there |
+| **At a glance** | The whole resume in one table: project, role, years, stack and result |
+| **The work** | A bay room per project: screenshot, what I built, and links |
+| **Skills, by bench** | Skills on plant tags, one bench per area |
+| **After hours** | About me, a photo from the disc golf course and the 3D basket I modelled |
 | **Contact** | Email (with a copy button), resume, LinkedIn and GitHub |
 
 ## Details I'm proud of
 
-- **Course map** (`course.js`): SVG fairways with real links on top. A hovered or focused hole throws a disc along its flight path with `getPointAtLength`.
-- **Hole maps**: each flight line draws itself once as the sign scrolls into view (`pathLength` + `stroke-dashoffset`).
-- **3D basket** (`basket-scene.js`): the three.js scene is loaded only when you scroll near it (dynamic `import()` + `IntersectionObserver`), so the page never waits on WebGL.
-- **Accessibility**: real headings, a real `<table>` for the scorecard, alt text, keyboard-reachable map pins, and every animation turned off for `prefers-reduced-motion`.
+- **The range** (`range.js`): one SVG with gradient-lit glass, pattern glazing bars and plant silhouettes, with real links laid over each bay. The lamps warm up violet then amber, in order.
+- **Bay rooms**: the sawtooth roof is a CSS mask, and each room's light switches on as it scrolls into view.
+- **3D basket** (`basket-scene.js`): three.js loads only when you scroll near it (dynamic `import()` + `IntersectionObserver`).
+- **Accessibility**: real headings, a real `<table>`, alt text, keyboard-reachable bay links, and every animation off for `prefers-reduced-motion`.
 
 ## Design
 
-See [DESIGN.md](DESIGN.md). In short: course-green sign plates on cool aluminum, basket yellow for hole numbers and the main button, disc orange for anything in flight. Overpass (a road-sign face) for type, Caveat for pencil notes. Self-hosted fonts in `public/fonts/`.
+See [DESIGN.md](DESIGN.md). Night ground, sodium amber for light and the main button, grow-light magenta only for the internal-tools bay. Archivo for type, Martian Mono for labels, Caveat for marker. Fonts are self-hosted in `public/fonts/`.
 
 ## Run it locally
 
@@ -55,7 +55,7 @@ npm run preview  # serve the build locally
 | --- | --- |
 | `index.html` | The page |
 | `public/styles.css` | All styles. The palette is at the top |
-| `course.js` | Course map disc flights, hole maps drawing in, copy-email button, lazy-loads the 3D basket |
+| `range.js` | Range lamps and hover, bay rooms lighting up, copy-email button, lazy-loads the 3D basket |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for, and the design system |
 | `basket-scene.js` | three.js scene for the basket |
 | `public/basket.glb` | The basket model, exported from Blender |

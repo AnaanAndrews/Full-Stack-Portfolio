@@ -1,171 +1,151 @@
 ---
-name: Home Course
-description: Anaan Andrews' portfolio as a disc golf course; each project is a hole with its own tee sign.
+name: Greenhouse Range at Night
+description: Anaan Andrews' portfolio as a glasshouse range after dark; each project is a lit bay.
 colors:
-  sign: "#1d4631"
-  sign-deep: "#143322"
-  ground: "#e6eae3"
-  ground-2: "#dbe3d1"
-  paper: "#f7f8f3"
-  ink: "#16211a"
-  ink-soft: "#435348"
-  rule: "#cdd2c2"
-  cream: "#f3f1e8"
-  cream-soft: "#b3dcbf"
-  rough: "#dfe7cc"
-  fairway: "#a8ce86"
-  tree: "#4c8a5c"
-  water: "#9ccbd9"
-  yellow: "#f5c43c"
-  yellow-hi: "#ffd55c"
-  orange: "#f26a2e"
-  orange-ink: "#b4461b"
-  ob: "#d8412f"
+  night: "#0b111a"
+  night-2: "#101826"
+  night-3: "#18233a"
+  ground: "#070b11"
+  frost: "#eaf0f5"
+  frost-soft: "#a9bad0"
+  hps: "#ffb24a"
+  hps-hi: "#ffc670"
+  led: "#e2569f"
+  led-soft: "#f29ac8"
+  tag: "#f3f5ef"
+  tag-ink: "#1b231d"
+  soil: "#2e2219"
 typography:
   display:
-    fontFamily: "Overpass, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "6rem"
-    fontWeight: 900
+    fontWeight: 850
     lineHeight: 0.86
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.025em"
   heading:
-    fontFamily: "Overpass, system-ui, sans-serif"
-    fontSize: "3.6rem"
-    fontWeight: 900
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "3.5rem"
+    fontWeight: 850
     lineHeight: 0.95
-    letterSpacing: "-0.015em"
-  sign-title:
-    fontFamily: "Overpass, system-ui, sans-serif"
-    fontSize: "1.85rem"
-    fontWeight: 900
+    letterSpacing: "-0.02em"
+  bay-title:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 850
     lineHeight: 1
   body:
-    fontFamily: "Overpass, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
-  figures:
-    fontFamily: "Overpass Mono, ui-monospace, monospace"
-    fontSize: "0.92rem"
-    fontWeight: 400
-  pencil:
+  label:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "0.72rem"
+    fontWeight: 600
+    letterSpacing: "0.1em"
+  marker:
     fontFamily: "Caveat, cursive"
-    fontSize: "1.45rem"
+    fontSize: "1.35rem"
     fontWeight: 700
-    lineHeight: 1.2
 rounded:
   pill: "999px"
-  sign: "16px"
-  card: "14px"
-  photo: "12px"
-  pin: "8px"
+  room: "14px"
+  plate: "10px"
+  frame: "10px"
 spacing:
-  gutter: "clamp(20px, 4vw, 40px)"
-  section: "clamp(72px, 9vw, 112px)"
-  hole-gap: "clamp(48px, 7vw, 88px)"
+  pane: "24px"
+  gutter: "clamp(20px, 4vw, 48px)"
+  section: "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.yellow}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.hps}"
+    textColor: "#1a1206"
     rounded: "{rounded.pill}"
-    padding: "0.8em 1.45em 0.72em"
+    padding: "0.82em 1.5em 0.78em"
   button-primary-hover:
-    backgroundColor: "{colors.yellow-hi}"
+    backgroundColor: "{colors.hps-hi}"
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.cream}"
+    textColor: "{colors.frost}"
     rounded: "{rounded.pill}"
-  button-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-  tee-sign:
-    backgroundColor: "{colors.sign}"
-    textColor: "{colors.cream}"
-    rounded: "{rounded.sign}"
-    padding: "26px 22px 22px"
-  hole-number:
-    backgroundColor: "{colors.yellow}"
-    textColor: "{colors.ink}"
-    size: "64px"
-  scorecard:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-  map-pin:
-    backgroundColor: "{colors.sign-deep}"
-    textColor: "{colors.cream}"
-    rounded: "{rounded.pin}"
+  bay-room:
+    backgroundColor: "{colors.night-2}"
+    textColor: "{colors.frost}"
+    rounded: "{rounded.room}"
+    padding: "36px"
+  bay-plate:
+    backgroundColor: "{colors.frost}"
+    textColor: "{colors.night}"
+    rounded: "{rounded.plate}"
+    size: "56px"
+  plant-tag:
+    backgroundColor: "{colors.tag}"
+    textColor: "{colors.tag-ink}"
+    height: "56px"
 ---
 
-# Design System: Home Course
+# Design System: Greenhouse Range at Night
 
 ## Overview
 
-The portfolio is a disc golf course Anaan designed. Every project is a hole: it gets a printed tee sign with a big yellow hole number, a top-down hole map whose flight line passes through what was built, and the outcome at the basket. A scorecard table summarizes the whole course for a hiring manager in one scan. The world is municipal park signage: course-green plates bolted to posts, cool aluminum ground, fairway maps, and pencil on a scorecard. It is plain, friendly and a little funny, like Anaan's writing, and never a costume of a code editor.
+Niagara's greenhouse ranges glow sodium-orange after dark; Anaan spent four years building the systems for one of them. The portfolio is that range: the first screen is a row of five glasshouse bays, one per project, that warm up one after another like high-pressure-sodium lamps. Every project below is a bay room with a sawtooth glass roof, its light switching on as you reach it. Skills are white plant tags pushed into bench soil. The page is dark because the world is night, and it stays plain-spoken and scannable for hiring managers: an at-a-glance table sits right under the intro.
 
 ## Colors
 
 ### Primary
-**Course green** (`sign`, #1d4631) owns whole regions: the entrance, every tee sign, the clubhouse. Text on it is `cream`; secondary text on it is `cream-soft`, a green-tinted cream, never grey.
+**Sodium amber** (`hps`) is the light: lit bays, the primary action, results in the table, link underlines. `hps-hi` for amber text.
 
 ### Secondary
-**Basket yellow** (`yellow`, #f5c43c) marks hole numbers, pin letters and the primary action. Nothing else is yellow.
-
-### Tertiary
-**Disc orange** (`orange`, #f26a2e) is a disc in flight: flight lines, list bullets, link underlines, the Driver disc. `orange-ink` carries orange text on light map ground at AA contrast.
+**Grow-light magenta** (`led`, `led-soft`) belongs to bay 2, Rosa Flora's internal tools, and nothing else.
 
 ### Neutral
-`ground` (cool sign aluminum) for the page, `ground-2` for the bag, `paper` for the scorecard and email, `ink` for text, `rule` for table lines. Map colors (`rough`, `fairway`, `tree`, `water`, `ob`) appear only inside maps.
+`night` page, `night-2` raised rooms and sections, `night-3` bars, `ground` the strip under the range and the footer. `frost` text, `frost-soft` secondary text (blue-tinted, never grey). `tag`, `tag-ink` and `soil` exist only for plant tags and the email card.
 
 ### Named Rules
-- **One yellow job.** Yellow means "hole number or the thing to press".
-- **Field, not sprinkles.** Green covers whole sections; it is never a thin accent on grey.
+- **Light means lit.** Amber appears where a lamp would be on: bays, the action, outcomes. It is never decoration.
+- **One always-on light.** The "Open to work" lamp is the only element with a glow.
 
 ## Typography
 
-Overpass (an open interpretation of the Highway Gothic road-sign face) for everything set, from the 6rem uppercase name to body copy. Overpass Mono only for figures in the scorecard. Caveat only for pencil notes: the scorecard diploma line, map notes, photo captions and asides.
+Archivo at heavy weights for signage and headings, uppercase; Archivo regular for reading. Martian Mono only for small labels (Visit, Code, Stack, table headers) and dates. Caveat only as marker: plant tags, captions, the diploma note.
 
 ### Hierarchy
-Display (name) 6rem/900 uppercase → section heading 3.6rem/900 uppercase → sign title 1.85rem/900 uppercase → body 1.0625rem/400. No labels or kickers above headings.
+Display (name) 6rem/850 → section heading 3.5rem/850 → bay title 2rem/850 → body 1.0625rem/400 → label 0.72rem mono. No eyebrows above headings.
 
 ## Layout
 
-One 1180px column with fluid gutters. The entrance splits 5:7 (sign text, course map). Each hole splits 6:5 (tee sign, details), alternating sides; holes 4 and 5 sit side by side as short holes. Everything stacks below 960px; the scorecard becomes labelled rows below 760px.
+The module is one glass pane, 24px; spacing and frames step in whole panes. One 1176px column. The intro splits 7:5; bay rooms split 7:5 (screenshot, text); bays 4 and 5 sit side by side. Everything stacks below 960px, the table becomes labelled rows below 760px, and bay names collapse to numbers on the range.
 
 ## Elevation & Depth
 
-Signs and the map sit on the ground with one soft, offset shadow (`0 26px 40px -26px`). Photos lift 3px on hover. No borders under shadows except the deliberate 2px ink frame on the scorecard, photos and email.
+Depth is light, not shadow: rooms are a step lighter than the night, with a radial lamp glow from above. The one drop shadow is neutral, under the email card.
 
 ## Shapes
 
-Signs 16px radius with two bolt dots in the top corners. Scorecard 14px. Photos 12px. Map pins 8px. Pills only for buttons, tags and chips. Circles for hole numbers, pin letters and discs.
+Bay rooms: square top under a sawtooth glass roof (CSS mask), 14px bottom corners. Plates and frames 10px. Pills only for buttons and tags. Plant tags: a rectangle with a pointed foot.
 
 ## Components
 
 ### Buttons
-Yellow pill with ink text for the primary action (Download resume). Ghost pill on green, outline pill on ground for secondary actions. 160ms colour transitions, scale(0.97) on press.
+Amber pill with dark text for the primary action (Download resume); ghost pill with a glass border for the rest.
 
-### Tee sign (signature)
-Green plate: hole number circle, uppercase title, meta line, hole map, stack tags. The hole map is an SVG: rough ground, tree circles, a 36px fairway, an orange flight line with cream stop markers labelled with what was built, and the result in `orange-ink` at the basket. Hole 2 uses alternate pin positions A–D instead, with a legend beside the sign.
+### Range (signature)
+SVG: five bays, each a glass shape filled with a sodium or LED gradient, glazing bars, two rails, a lamp row, plant silhouettes and a roofline catching the light. HTML links over each bay make it the navigation. Lamps warm up violet then amber in order on load; hovering a bay dims the others.
 
-### Course map (signature)
-The hero map: five holes with tee pads, fairways and baskets, a pond with an out-of-bounds line, and HTML tee-sign pins that are real links. Hover or focus a pin and a disc flies that hole.
+### Bay room
+Numbered frost plate, uppercase title, meta line, screenshot in a glass frame, a list with lamp-dot bullets, and a strict control row of labelled items (Visit, Code, Stack).
 
-### Scorecard
-Real table on paper with ink grid lines, green header row, yellow hole chips linking to each hole, and a pencil footer.
-
-### Bag
-Four discs (Driver: front end, Midrange: back end, Putter: data, Utility: tools & AI), each a coloured circle with a rotated stamp, over a ruled list.
+### Plant tags
+White tags with marker names, slightly tilted, standing on a soil strip under every line.
 
 ## Do's and Don'ts
 
 ### Do:
-- Keep every claim from the resume; label nothing invented.
-- Let the flight line carry the story of each project.
-- Keep motion to the disc flight and the flight lines drawing once; honour reduced motion.
+- Keep every claim from the resume.
+- Keep the at-a-glance table right below the intro.
+- Honour reduced motion: everything is lit from the start.
 
 ### Don't:
-- Don't add eyebrow labels, gradient text or glass.
-- Don't put yellow on anything that isn't a hole number or the primary action.
-- Don't turn the page back into a code-editor or terminal portfolio.
+- Don't add coloured glows beyond the one open-to-work lamp.
+- Don't use magenta outside bay 2.
+- Don't add eyebrows, gradient text or glass blur.

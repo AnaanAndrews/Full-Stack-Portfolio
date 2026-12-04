@@ -1,31 +1,29 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-04T00:00:00Z",
-  "title": "Design System: Home Course",
+  "title": "Design System: Greenhouse Range at Night",
   "extensions": {
     "colorMeta": {
-      "sign": { "role": "primary", "displayName": "Course Green" },
-      "yellow": { "role": "secondary", "displayName": "Basket Yellow" },
-      "orange": { "role": "tertiary", "displayName": "Disc Orange" },
-      "ground": { "role": "neutral", "displayName": "Sign Aluminum" },
-      "ink": { "role": "neutral", "displayName": "Sign Ink" }
+      "hps": { "role": "primary", "displayName": "Sodium Amber" },
+      "led": { "role": "secondary", "displayName": "Grow-light Magenta" },
+      "night": { "role": "neutral", "displayName": "Night" },
+      "frost": { "role": "neutral", "displayName": "Frost" }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The name in the entrance only." },
+      "display": { "displayName": "Display", "purpose": "The name in the intro only." },
       "heading": { "displayName": "Section heading", "purpose": "One per section, uppercase." },
-      "sign-title": { "displayName": "Sign title", "purpose": "Project names on tee signs." },
-      "figures": { "displayName": "Figures", "purpose": "Dates in the scorecard." },
-      "pencil": { "displayName": "Pencil", "purpose": "Handwritten notes and captions." }
+      "bay-title": { "displayName": "Bay title", "purpose": "Project names on bay rooms." },
+      "label": { "displayName": "Label", "purpose": "Control labels, table headers, dates." },
+      "marker": { "displayName": "Marker", "purpose": "Plant tags and captions." }
     },
     "shadows": [
-      { "name": "sign", "value": "0 26px 40px -26px rgb(16 40 26 / 0.6)", "purpose": "Tee signs standing off the ground." },
-      { "name": "map", "value": "drop-shadow(0 26px 30px rgb(8 24 15 / 0.45))", "purpose": "The course map on the green entrance." },
-      { "name": "photo-hover", "value": "0 16px 24px -16px rgb(16 40 26 / 0.5)", "purpose": "Screenshot lift on hover." }
+      { "name": "card", "value": "0 30px 50px -24px rgb(0 0 0 / 0.75)", "purpose": "The email card only." },
+      { "name": "lamp", "value": "0 0 0 4px rgb(255 178 74 / 0.18), 0 0 16px 2px rgb(255 178 74 / 0.55)", "purpose": "The always-on open-to-work lamp only." }
     ],
     "motion": [
-      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "All transitions and the flight lines." },
-      { "name": "disc-flight", "value": "950ms cubic ease-out (JS)", "purpose": "Disc thrown down a hole on the course map." },
-      { "name": "flight-draw", "value": "1100ms ease-out, once on view", "purpose": "Hole map flight lines." }
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "State transitions." },
+      { "name": "lamp-warm-up", "value": "1600ms violet flash, then 1500ms amber fade-in, bays 320ms apart", "purpose": "Range lamps on load." },
+      { "name": "room-light", "value": "1600ms opacity, once on view", "purpose": "Bay room lamp glow." }
     ],
     "breakpoints": [
       { "name": "stack", "value": "960px" },
@@ -40,49 +38,49 @@
       "refersTo": "button-primary",
       "description": "The one action that matters: download the resume.",
       "html": "<a class=\"ds-btn\" href=\"#\">Download resume</a>",
-      "css": ".ds-btn { display: inline-flex; padding: 0.8em 1.45em 0.72em; border: 2px solid #f5c43c; border-radius: 999px; background: #f5c43c; color: #16211a; font: 800 1rem/1 Overpass, system-ui, sans-serif; text-decoration: none; transition: background-color 160ms ease, transform 160ms cubic-bezier(0.22,1,0.36,1); } .ds-btn:hover { background: #ffd55c; border-color: #ffd55c; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid #f5c43c; outline-offset: 3px; }"
+      "css": ".ds-btn { display: inline-flex; padding: 0.82em 1.5em 0.78em; border: 2px solid #ffb24a; border-radius: 999px; background: #ffb24a; color: #1a1206; font: 750 1rem/1 Archivo, system-ui, sans-serif; text-decoration: none; transition: background-color 160ms ease, transform 160ms cubic-bezier(0.22,1,0.36,1); } .ds-btn:hover { background: #ffc670; border-color: #ffc670; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid #ffb24a; outline-offset: 3px; }"
     },
     {
-      "name": "Outline Button",
+      "name": "Ghost Button",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Secondary actions on light ground.",
-      "html": "<a class=\"ds-btn-outline\" href=\"#\">LinkedIn</a>",
-      "css": ".ds-btn-outline { display: inline-flex; padding: 0.8em 1.45em 0.72em; border: 2px solid #16211a; border-radius: 999px; background: transparent; color: #16211a; font: 800 1rem/1 Overpass, system-ui, sans-serif; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; } .ds-btn-outline:hover { background: #16211a; color: #e6eae3; }"
+      "refersTo": "button-ghost",
+      "description": "Secondary actions on night.",
+      "html": "<a class=\"ds-ghost\" href=\"#\">LinkedIn</a>",
+      "css": ".ds-ghost { display: inline-flex; padding: 0.82em 1.5em 0.78em; border: 2px solid rgb(200 220 245 / 0.3); border-radius: 999px; background: #0b111a; color: #eaf0f5; font: 750 1rem/1 Archivo, system-ui, sans-serif; text-decoration: none; } .ds-ghost:hover { border-color: #eaf0f5; }"
     },
     {
-      "name": "Tee Sign Header",
+      "name": "Bay Head",
       "kind": "card",
-      "refersTo": "tee-sign",
-      "description": "Top of a hole's sign: number, title, meta.",
-      "html": "<div class=\"ds-sign\"><span class=\"ds-no\">1</span><div><h3 class=\"ds-title\">Rosa Flora</h3><p class=\"ds-meta\">Full stack developer · 2022–2026</p></div></div>",
-      "css": ".ds-sign { display: flex; align-items: center; gap: 16px; background: #1d4631; color: #f3f1e8; border-radius: 16px; padding: 26px 22px 22px; box-shadow: 0 26px 40px -26px rgb(16 40 26 / 0.6); } .ds-no { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #f5c43c; color: #16211a; font: 900 2.1rem/1 Overpass, sans-serif; } .ds-title { margin: 0; font: 900 1.85rem/1 Overpass, sans-serif; text-transform: uppercase; } .ds-meta { margin: 6px 0 0; color: #b3dcbf; font: 600 0.95rem Overpass, sans-serif; }"
+      "refersTo": "bay-room",
+      "description": "Top of a project's bay room.",
+      "html": "<div class=\"ds-bay\"><span class=\"ds-plate\">1</span><div><h3 class=\"ds-title\">Rosa Flora</h3><p class=\"ds-meta\">Full stack developer · 2022–2026</p></div></div>",
+      "css": ".ds-bay { display: flex; align-items: center; gap: 18px; padding: 36px; background: #101826; color: #eaf0f5; border-radius: 0 0 14px 14px; } .ds-plate { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 10px; background: #eaf0f5; color: #0b111a; font: 850 1.9rem/1 Archivo, sans-serif; } .ds-title { margin: 0; font: 850 2rem/1 Archivo, sans-serif; text-transform: uppercase; } .ds-meta { margin: 6px 0 0; color: #a9bad0; font: 500 0.95rem Archivo, sans-serif; }"
     },
     {
-      "name": "Map Pin",
-      "kind": "nav",
-      "refersTo": "map-pin",
-      "description": "A tee sign on the course map; a link to that hole.",
-      "html": "<a class=\"ds-pin\" href=\"#\"><span class=\"ds-pin-no\">2</span>Internal tools</a>",
-      "css": ".ds-pin { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3em 0.75em 0.22em 0.3em; border-radius: 8px; background: #143322; color: #f3f1e8; font: 800 15px/1.2 Overpass, sans-serif; text-decoration: none; transition: background-color 160ms ease; } .ds-pin:hover, .ds-pin:focus-visible { background: #16211a; } .ds-pin-no { display: inline-grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; background: #f5c43c; color: #16211a; font-weight: 900; }"
+      "name": "Plant Tag",
+      "kind": "chip",
+      "refersTo": "plant-tag",
+      "description": "A skill, written on a white plant tag.",
+      "html": "<span class=\"ds-tag\">TypeScript</span>",
+      "css": ".ds-tag { display: inline-block; height: 56px; padding: 6px 0.85em 0; background: #f3f5ef; color: #1b231d; font: 700 1.35rem/1.1 Caveat, cursive; clip-path: polygon(0 0, 100% 0, 100% 70%, 58% 100%, 42% 100%, 0 70%); }"
     },
     {
       "name": "Stack Tag",
       "kind": "chip",
-      "description": "A technology on a sign or below a project.",
-      "html": "<span class=\"ds-tag\">ASP.NET Core</span>",
-      "css": ".ds-tag { display: inline-block; padding: 0.28em 0.8em 0.2em; border-radius: 999px; border: 1.5px solid rgb(22 33 26 / 0.35); color: #16211a; font: 700 0.85rem Overpass, sans-serif; }"
+      "description": "A technology in a bay's control row.",
+      "html": "<span class=\"ds-chip\">ASP.NET Core</span>",
+      "css": ".ds-chip { display: inline-block; padding: 0.25em 0.75em 0.22em; border: 1px solid rgb(200 220 245 / 0.3); border-radius: 999px; color: #eaf0f5; font: 600 0.85rem Archivo, sans-serif; }"
     }
   ],
   "narrative": {
-    "northStar": "Home Course",
-    "overview": "The portfolio is a disc golf course: each project is a hole with a tee sign, a hole map whose flight line passes through what was built, and the result at the basket. A scorecard table gives hiring managers the whole resume in one scan.",
-    "keyCharacteristics": ["Course-green sign plates", "Yellow hole numbers", "Orange flight lines", "Overpass signage type", "Pencil notes in Caveat"],
+    "northStar": "Greenhouse Range at Night",
+    "overview": "The portfolio is a Niagara greenhouse range after dark: each project is a lit bay. The first screen is the range itself, warming up bay by bay; an at-a-glance table follows for hiring managers who want the facts fast.",
+    "keyCharacteristics": ["Sodium-amber glass bays", "Sawtooth roofs", "Plant-tag skills", "Archivo heavy signage", "One always-on lamp"],
     "rules": [
-      { "name": "One Yellow Job", "body": "Yellow is only for hole numbers, pin letters and the primary action.", "section": "colors" },
-      { "name": "Field, Not Sprinkles", "body": "Green covers whole regions, never a thin accent.", "section": "colors" }
+      { "name": "Light Means Lit", "body": "Amber appears only where a lamp would be on.", "section": "colors" },
+      { "name": "One Always-on Light", "body": "Only the open-to-work lamp glows.", "section": "elevation" }
     ],
-    "dos": ["Keep every claim from the resume", "Let the flight line tell each project's story", "Honour reduced motion"],
-    "donts": ["No eyebrow labels, gradient text or glass", "No code-editor or terminal costume"]
+    "dos": ["Keep every claim from the resume", "Keep the table right under the intro", "Honour reduced motion"],
+    "donts": ["No glows beyond the lamp", "No magenta outside bay 2", "No eyebrows or gradient text"]
   }
 }
